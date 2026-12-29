@@ -53,4 +53,4 @@ Brief: funky, hip western, "way more yeehaw", not old country, no pink. The firs
 - Display type: Danfo (SIL OFL, self-hosted `assets/fonts/danfo.woff2`). Names use the carved cut (ELSH 100) as SVG outlines, headings use the plain cut. Too dense below about 1.75rem, so small headings use Solway bold.
 - Body: Solway. Colors: rodeo red, gold, tangerine, turquoise, ivory, oxblood.
 - Hero: sunburst, longhorn in roses, lasso around the details, flame boots that kick on hover or tap, jacket fringe (`assets/js/western.js`) that swings with the pointer and scroll.
-- Sections: buckle photo, cowhide snapshots, boot-print schedule, snap-pocket stays, mirrorball hat registry.
+- Sections: buckle photo, cowhide snapshots, boot-print schedule, snap-pocket stays, mirrorball hat registry, RSVP on red bandana paisley (`assets/img/western/bandana.svg`).

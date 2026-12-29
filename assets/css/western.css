@@ -60,7 +60,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 .pipe2 { fill: none; stroke: var(--turq-deep); stroke-width: 3; stroke-dasharray: 9 6; }
 .fringe { position: absolute; left: 0; top: 100%; width: 100%; height: calc(var(--drop) + var(--fringe)); z-index: 1; }
 .hero__text { position: relative; z-index: 3; }
-.skull { display: block; width: clamp(12rem, 23vw, 19.5rem); height: auto; margin: 0 auto -1rem; position: relative; z-index: 2; }
+.skull { display: block; width: clamp(12rem, 23vw, 19.5rem); height: auto; margin: 0 auto clamp(0.7rem, 1.4vw, 1.1rem); }
 .horn, .bone, .ear { fill: var(--ivory); stroke: var(--ox); stroke-width: 6; stroke-linejoin: round; }
 .ear { fill: #e6cfa8; }
 .tip, .socket { fill: var(--ox); }
@@ -236,8 +236,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 .hs { fill: var(--gold); } .gl { fill: #fff; }
 
 /* ---------- RSVP ---------- */
-.rsvp { background: var(--brick); padding: var(--space-xl) 0; }
-.rsvp .inner { background: var(--ivory); border-radius: 1.4rem; padding: clamp(1.5rem, 4vw, 3rem); outline: 3px dashed var(--brick); outline-offset: -0.8rem; }
+.rsvp { background: var(--brick) url(../img/western/bandana.svg) center top / clamp(270px, 25vw, 340px); padding: var(--space-xl) 0; }
+.rsvp .inner { background: var(--ivory); border: 7px solid var(--ox); border-radius: 1.4rem; padding: clamp(1.5rem, 4vw, 3rem) clamp(1.05rem, 4vw, 3rem); outline: 3px dashed var(--brick); outline-offset: -0.8rem; }
 .rsvp-form { display: grid; gap: var(--space-m); }
 .field { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 0.35rem; }
 .field label, .field legend { font-weight: 700; padding: 0; }
