@@ -1,6 +1,7 @@
 # Wedding website: design (Dec 29 2026)
 
-For Jess's friend (couple TBD). Placeholders until she sends details.
+For Jess's friends Dylan & Jessica: Wednesday, June 9, 2027, Luray Caverns, Virginia.
+Copy comes from her Joy draft (screenshots Dec 29 2026), kept word for word, typos included, until Jess OKs fixes.
 
 ## Intent
 A phone-first wedding site in the burgundy photo-booth mood of four Etsy Canva templates she liked
@@ -26,5 +27,6 @@ Schedule of events, locations, places to stay (hotels, Airbnb, VRBO), travel, re
 - Placeholders are outlined with a badge; remove the `show-placeholders` class on <body> to hide them.
 
 ## Left to fill
-Names, date, venues + coordinates, schedule, hotels/blocks, town for rental links, airports, registry links,
-RSVP questions/deadline, 8 to 12 photos, song file, domain.
+Story, photos (originals of the bone-wall hero and drive-in photo on her Joy site), hotels, Airbnb address,
+shuttle pickup and return, airports, registry links, meal choices, contact number, song file, domain.
+Joy's Where to Stay and Travel pages have not been sent yet.
