@@ -36,9 +36,21 @@ Asked for after Jessica shared her VHS-style invitations and film-strip save-the
 Mahoning-style drive-in. All artwork (assets/img/vhs/) is original; it does not copy the invitation or any film.
 - Hero: worn rental box, cave mouth with stalactite teeth, Countdown is a VCR clock.
 - Us: drive-in screen at sunset showing their real drive-in photo. Schedule: road signs. RSVP: striped card.
-- Type: Friday13 by Norfok (couple names, movie title, tape titles only), drawn as SVG outlines because its license forbids passing the
-  font file around; changing one of those means redrawing its SVG. It has no "&" or apostrophe. Anton for all other text (Jess's pick, one weight only), with every header below the H1 in tight all caps with every I lowercase, like The Shining title (typed that way in the HTML, plain words in .sr),
+- Section titles (h2): the same Friday13 lettering as the names, as inline SVG with plain words in .sr. Changing a title means
+  redrawing its SVG. Jess rejected every Shining-style version (hexagon letters, red behind letters, lowercase i in caps).
+- RSVP sits on a hexagon carpet tile, assets/img/vhs/carpet.svg, after The Shining.
+- Type: Friday13 by Norfok (couple names, section titles, movie title, tape titles), drawn as SVG outlines because its license forbids passing the
+  font file around; changing one of those means redrawing its SVG. It has no "&" or apostrophe. Anton for all other text (Jess's pick, one weight only), with the smaller headers (h3, h4) in all caps,
   VT323 for the VCR clock. Jess rejected Trade Winds and Archivo.
 - Easter egg (assets/js/vhs.js): hover, tap or scroll pulls the tape out with a surprise title, a new one each time.
   First is "Friday the 11th", because the morning after the house party really is Friday, June 11, 2027.
 - No marquee bulbs, no flashing, couple photos stay in color. Copy matches the other designs.
+
+## Design 5: Yeehaw (`/western/`)
+
+Brief: funky, hip western, "way more yeehaw", not old country, no pink. The first version (turquoise, smiling sun and moon) read as a nursery and was dropped, along with its custom font.
+
+- Display type: Danfo (SIL OFL, self-hosted `assets/fonts/danfo.woff2`). Names use the carved cut (ELSH 100) as SVG outlines, headings use the plain cut. Too dense below about 1.75rem, so small headings use Solway bold.
+- Body: Solway. Colors: rodeo red, gold, tangerine, turquoise, ivory, oxblood.
+- Hero: sunburst, longhorn in roses, lasso around the details, flame boots that kick on hover or tap, jacket fringe (`assets/js/western.js`) that swings with the pointer and scroll.
+- Sections: buckle photo, cowhide snapshots, boot-print schedule, snap-pocket stays, mirrorball hat registry.

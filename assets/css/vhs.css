@@ -16,7 +16,7 @@
   --step-0: 1.2rem;
   --step-1: 1.4rem;
   --step-2: 1.7rem;
-  --step-3: clamp(3rem, 2rem + 4.2vw, 5.4rem);
+  --title-h: clamp(3.3rem, 2.7rem + 2.4vw, 5rem);
   --space-xs: 0.5rem; --space-s: 1rem; --space-m: 1.5rem; --space-l: 2.5rem;
   --space-xl: clamp(3.5rem, 2.4rem + 4.5vw, 6.5rem);
   --wrap: 70rem; --nav-h: 3.5rem;
@@ -34,7 +34,9 @@ h2, h3, h4, .travel__list dt { letter-spacing: 0; font-weight: 400; text-wrap: b
 /* Names and tape titles are Friday the 13th style lettering drawn as SVG, with the real words in .sr for screen readers */
 .ft { display: inline-block; max-width: 100%; fill: currentColor; vertical-align: baseline; overflow: visible; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-h2 { font-size: var(--step-3); line-height: 1.1; }
+/* Section titles: heavy slanted scissor-cut capitals with a dotted i, after The Shining's title. Drawn as SVG, plain words in .sr */
+h2 { font-size: clamp(4rem, 3.1rem + 3.6vw, 6.4rem); color: var(--mustard); margin-bottom: var(--space-m); line-height: 0; }
+h3, h4, .travel__list dt { text-transform: uppercase; }
 h3, h4 { text-wrap: balance; font-weight: 400; line-height: 1.15; }
 h3 { font-size: var(--step-2); }
 h4 { font-size: var(--step-1); }
@@ -166,6 +168,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 /* ---------- Locations ---------- */
 .locations { background: var(--mustard); color: var(--night); padding: var(--space-xl) 0; }
+.locations h2 { color: var(--night); }
 .locations__grid { display: grid; gap: var(--space-l); }
 @media (min-width: 54rem) { .locations__grid { grid-template-columns: 1fr 1.25fr; } .locations .map { grid-column: 1 / -1; } }
 .venues { list-style: none; margin: 0; padding: 0; display: grid; align-content: space-between; gap: var(--space-l); }
@@ -206,6 +209,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 
 /* ---------- Travel ---------- */
 .travel { background: var(--blood); padding: var(--space-xl) 0; }
+.travel h2 { color: #ffd866; }
 .travel__list { margin: var(--space-m) 0 0; display: grid; gap: 2.6rem var(--space-l); }
 @media (min-width: 44rem) { .travel__list { grid-template-columns: repeat(2, 1fr); } }
 .travel__list dt { font-weight: 400; font-size: var(--step-2); line-height: 1.2; color: #ffd866; margin-bottom: 0.3rem; }
@@ -216,9 +220,9 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 .registry .lede { margin: 0 auto var(--space-l); text-wrap: balance; }
 
 /* ---------- RSVP: the membership card ---------- */
-.rsvp { background: linear-gradient(#170d2e, #321349); padding: var(--space-xl) 0; }
+.rsvp { background: #3a0f14 url(../img/vhs/carpet.svg) center top / clamp(5.5rem, 4.5rem + 3vw, 7.5rem) auto; padding: var(--space-xl) 0; }
 .rsvp .inner { background: var(--white); color: var(--night); border-radius: 14px; overflow: hidden; padding: 0 clamp(1.2rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem); }
-.rsvp h2 { margin: 0 calc(clamp(1.2rem, 4vw, 2.5rem) * -1) var(--space-m); padding: 0.8rem clamp(1.2rem, 4vw, 2.5rem) 2rem; color: var(--night); background: linear-gradient(to top, var(--white) 0 6px, var(--blood) 6px 14px, var(--white) 14px 17px, var(--ember) 17px 25px, var(--mustard) 25px); }
+.rsvp h2 { margin: 0 calc(clamp(1.2rem, 4vw, 2.5rem) * -1) var(--space-m); padding: 1.4rem clamp(1.2rem, 4vw, 2.5rem) 2.9rem; color: var(--night); background: linear-gradient(to top, var(--white) 0 6px, var(--blood) 6px 14px, var(--white) 14px 17px, var(--ember) 17px 25px, var(--mustard) 25px); }
 .rsvp-form { display: grid; gap: var(--space-m); }
 .field { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 0.35rem; }
 .field label, .field legend { font-weight: 400; padding: 0; }

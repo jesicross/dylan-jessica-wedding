@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="173" viewBox="0 0 120 173">
+  <!-- Hexagon carpet, drawn for this site. One orange line weaves over one row of hexagons and under the next. -->
+  <rect width="120" height="173" fill="#3a0f14"/>
+  <defs>
+    <path id="line" d="M-60 147-15 121V70L-45 53V1L0-25 45 1V53L15 70V121L60 147 105 121V70L75 53V1L120-25 165 1V53L135 70V121L180 147" fill="none" stroke="#f26a1b" stroke-width="20" stroke-linejoin="miter"/>
+    <path id="dot" d="M0-22 19-11V11L0 22-19 11V-11Z" fill="#c8202f"/>
+  </defs>
+  <use href="#line"/><use href="#line" y="173"/><use href="#line" y="-173"/>
+  <use href="#dot" y="27"/><use href="#dot" x="120" y="27"/><use href="#dot" x="60" y="96"/>
+</svg>
