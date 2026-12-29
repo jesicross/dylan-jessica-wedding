@@ -30,3 +30,15 @@ Schedule of events, locations, places to stay (hotels, Airbnb, VRBO), travel, re
 Story, photos (originals of the bone-wall hero and drive-in photo on her Joy site), hotels, Airbnb address,
 shuttle pickup and return, airports, registry links, meal choices, contact number, song file, domain.
 Joy's Where to Stay and Travel pages have not been sent yet.
+
+## Design 4: 'Til Death (vhs/, Dec 29 2026)
+Asked for after Jessica shared her VHS-style invitations and film-strip save-the-date magnets: VHS horror plus a
+Mahoning-style drive-in. All artwork (assets/img/vhs/) is original; it does not copy the invitation or any film.
+- Hero: worn rental box, cave mouth with stalactite teeth, Countdown is a VCR clock.
+- Us: drive-in screen at sunset showing their real drive-in photo. Schedule: road signs. RSVP: striped card.
+- Type: Friday13 by Norfok (names, movie title, headings), drawn as SVG outlines because its license forbids passing the
+  font file around; changing a heading means redrawing its SVG. It has no "&" or apostrophe. Helvetica for all other text,
+  VT323 for the VCR clock. Jess rejected Trade Winds and Archivo.
+- Easter egg (assets/js/vhs.js): hover, tap or scroll pulls the tape out with a surprise title, a new one each time.
+  First is "Friday the 11th", because the morning after the house party really is Friday, June 11, 2027.
+- No marquee bulbs, no flashing, couple photos stay in color. Copy matches the other designs.
