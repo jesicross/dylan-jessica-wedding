@@ -316,3 +316,7 @@ body { font-weight: 400; }
 h1, h2, h3, h4, .ticket__time, .hero__kicker, .hero__date { font-weight: 400; font-synthesis: none; }
 .stay__group, .day { font-style: normal; }
 .hero__kicker, .venue h3 { font-style: normal; }
+/* Organ room photo under the locations */
+.venue-photo { margin: var(--space-xl) auto 0; max-width: 52rem; background: #fff; padding: 0.9rem 0.9rem 0; box-shadow: 0 18px 34px -22px rgba(0,0,0,0.55); }
+.venue-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.venue-photo figcaption { font: 400 2.2rem / 1.4 var(--font-script); color: var(--wine); text-align: center; padding: 0.4rem 0 0.6rem; }
