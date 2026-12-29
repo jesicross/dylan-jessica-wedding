@@ -208,3 +208,4 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .vista figcaption { position: absolute; z-index: 1; top: 0; left: 0; right: 0; max-width: var(--wrap); margin: 0 auto; padding: var(--space-l) var(--space-m); }
 .vista figcaption p { max-width: 34rem; color: var(--calcite); text-shadow: 0 1px 10px rgba(0,0,0,0.6); }
 .vista h2 { text-shadow: 0 2px 16px rgba(0,0,0,0.5); }
+.band--road { background-position: center 70%; }
