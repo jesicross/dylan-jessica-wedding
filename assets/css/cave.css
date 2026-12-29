@@ -121,13 +121,14 @@ a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 2p
 .sticker__top, .sticker__bottom { font: 700 0.8rem / 1 var(--font-type); }
 .sticker__days { font: 900 3.2rem / 0.9 var(--font-big); font-stretch: 60%; margin: 0.15rem 0 !important; }
 .sticker__clock { font: 700 0.75rem / 1 var(--font-type); margin-top: 0.35rem !important; font-variant-numeric: tabular-nums; }
+@media (min-width: 40.01rem) and (max-width: 75rem) { .sticker { right: 1rem; } }
 
 /* Nav: strip of black gaffer tape */
 .nav { position: sticky; top: 0; z-index: 20; background: var(--ink); }
 .nav ul { list-style: none; margin: 0 auto; padding: 0 var(--space-s); max-width: var(--wrap); height: var(--nav-h); display: flex; align-items: center; gap: var(--space-m); overflow-x: auto; scrollbar-width: none; }
 .nav ul::-webkit-scrollbar { display: none; }
 .nav li { flex: none; }
-.nav a { color: var(--white); text-decoration: none; font: 800 var(--step-0) / 1 var(--font-big); font-stretch: 75%; text-transform: uppercase; }
+.nav a { color: var(--white); text-decoration: none; font: 900 1.4rem / 1 var(--font-big); font-stretch: 62%; letter-spacing: -0.01em; text-transform: uppercase; }
 .nav a:hover { color: var(--yellow); }
 .nav .nav__rsvp { color: var(--hot); }
 @media (min-width: 52rem) { .nav ul { justify-content: center; } }

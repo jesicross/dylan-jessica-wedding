@@ -31,20 +31,16 @@ Story, photos (originals of the bone-wall hero and drive-in photo on her Joy sit
 shuttle pickup and return, airports, registry links, meal choices, contact number, song file, domain.
 Joy's Where to Stay and Travel pages have not been sent yet.
 
-## Design 4: 'Til Death (vhs/, Dec 29 2026)
-Asked for after Jessica shared her VHS-style invitations and film-strip save-the-date magnets: VHS horror plus a
-Mahoning-style drive-in. All artwork (assets/img/vhs/) is original; it does not copy the invitation or any film.
-- Hero: worn rental box, cave mouth with stalactite teeth, Countdown is a VCR clock.
-- Us: drive-in screen at sunset showing their real drive-in photo. Schedule: road signs. RSVP: striped card.
-- Section titles (h2): the same Friday13 lettering as the names, as inline SVG with plain words in .sr. Changing a title means
-  redrawing its SVG. Jess rejected every Shining-style version (hexagon letters, red behind letters, lowercase i in caps).
-- RSVP sits on a hexagon carpet tile, assets/img/vhs/carpet.svg, after The Shining.
-- Type: Friday13 by Norfok (couple names, section titles, movie title, tape titles), drawn as SVG outlines because its license forbids passing the
-  font file around; changing one of those means redrawing its SVG. It has no "&" or apostrophe. Anton for all other text (Jess's pick, one weight only), with the smaller headers (h3, h4) in all caps,
-  VT323 for the VCR clock. Jess rejected Trade Winds and Archivo.
-- Easter egg (assets/js/vhs.js): hover, tap or scroll pulls the tape out with a surprise title, a new one each time.
-  First is "Friday the 11th", because the morning after the house party really is Friday, June 11, 2027.
-- No marquee bulbs, no flashing, couple photos stay in color. Copy matches the other designs.
+## Design 4: A Very Shining Wedding (`/vhs/`, reworked Dec 29 2026)
+
+Brief: match the VHS invitation Jess sent, colors included, fully themed for The Shining. No Friday the 13th, no drive-in, no purple.
+
+- Colors: blood red, burnt orange, amber, worn ivory, near-black brown.
+- Titles and menu: Caretaker (`assets/fonts/caretaker.woff2`), slanted scissor-cut capitals with dotted i and j, modified from Luckiest Guy (Apache 2.0). Capitals and lowercase are two cuts of each letter.
+- The closest commercial font is Shining NFI by Norfok (49 euros, norfok.com). Its demo stamps "DEMO VERSION!" over O and Q, so it is not used. To swap the full version in, change the `@font-face` file in `vhs.css` and `index.html`.
+- Reading text: Anton (Jess's pick). VT323 for the clock, Special Elite for typed text.
+- Hero: tape and box over big sleeve stripes (Jess did not like wood grain). Cover art is original (`cover.svg`): hallway, carpet, couple, REDRUM on the wall (Deirram, married backwards, is a tape title). Hover, tap or scroll pulls the tape out with a new title each time (`vhs.js`).
+- Sections: ballroom photo wall, title cards on black, amber hallway, manuscript page behind the registry, hexagon carpet behind the RSVP.
 
 ## Design 5: Yeehaw (`/western/`)
 
