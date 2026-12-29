@@ -86,6 +86,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px
 .vcr__screen span { font: 400 2.9rem / 0.9 var(--font-vcr); }
 .vcr__screen small { font: 400 1.05rem / 1 var(--font-vcr); }
 .vcr__label { margin: 0; font-weight: 400; }
+@media (max-width: 36rem) { .vcr { display: grid; justify-items: stretch; padding: 0.7rem 0.7rem 0.9rem; } .vcr__screen { justify-content: space-evenly; gap: 0.5rem; padding-inline: 0.5rem; } .vcr__label { text-align: center; } }
 
 /* Box and tape */
 .vhs { --w: min(56vw, 20.5rem); --k: 0.9; display: block; position: relative; width: calc(var(--w) * 1.52); aspect-ratio: 1.52 / 1.86; margin: 0 auto; padding: 0; border: 0; background: none; color: var(--white); font: inherit; transform: rotate(-3deg); cursor: pointer; -webkit-tap-highlight-color: transparent; }
