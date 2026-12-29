@@ -1,0 +1,197 @@
+/* Design 3: Luray Caverns. Real cavern photos, lamp-lit limestone colors, carved-stone lettering,
+   and couple photos labeled like the cave's own formation signs. */
+:root {
+  --shadow: #17110b;
+  --umber: #261c12;
+  --umber-2: #33261a;
+  --honey: #e2b56c;
+  --ochre: #b87d39;
+  --calcite: #f3ebde;
+  --limestone: #d8c6a8;
+  --ink: #241a10;
+
+  --font-stone: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-body: "Lato", "Helvetica Neue", Arial, sans-serif;
+
+  --step--1: 0.9rem;
+  --step-0: 1.05rem;
+  --step-1: 1.3rem;
+  --step-2: 1.7rem;
+  --step-3: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem);
+  --space-xs: 0.5rem; --space-s: 1rem; --space-m: 1.5rem; --space-l: 2.5rem;
+  --space-xl: clamp(4rem, 3rem + 5vw, 7rem);
+  --wrap: 68rem; --nav-h: 3.25rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 1rem); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--shadow); color: var(--limestone); font: 400 var(--step-0) / 1.7 var(--font-body); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4 { margin: 0 0 var(--space-s); font-family: var(--font-stone); font-weight: 600; line-height: 1.15; color: var(--calcite); }
+h2 { font-size: var(--step-3); letter-spacing: 0.02em; }
+h3 { font-size: var(--step-1); letter-spacing: 0.03em; }
+h4 { font-size: var(--step-0); letter-spacing: 0.03em; }
+p { margin: 0 0 var(--space-s); }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--honey); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--calcite); color: var(--ink); padding: 0.5rem 1rem; z-index: 99; }
+.skip:focus { left: 1rem; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-m); }
+.wrap--narrow { max-width: 40rem; }
+.lede { max-width: 40rem; font-size: var(--step-1); line-height: 1.6; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.75rem 1.7rem;
+  background: var(--honey); color: var(--ink); border: 1px solid var(--honey); border-radius: 2px;
+  font: 700 var(--step--1) / 1 var(--font-stone); letter-spacing: 0.08em; text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.btn:hover { background: var(--calcite); border-color: var(--calcite); }
+.btn--ghost { background: transparent; color: var(--calcite); border-color: rgba(243,235,222,0.6); }
+.btn--ghost:hover { color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+.btn-row--center { justify-content: center; }
+.link { color: var(--honey); font-weight: 700; }
+
+/* ---------- Hero: Dream Lake ---------- */
+.hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; }
+.hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(23,17,11,0.78), rgba(23,17,11,0.35) 70%, rgba(23,17,11,0.75)); }
+.hero__text { position: relative; z-index: 1; padding: var(--space-xl) var(--space-m); max-width: 52rem; }
+.hero__pre { font: italic 400 var(--step-1) / 1.3 var(--font-body); color: var(--limestone); }
+.hero__names { font-size: clamp(3rem, 1.6rem + 7vw, 7.5rem); font-weight: 700; line-height: 1; letter-spacing: 0.03em; color: var(--calcite); text-shadow: 0 2px 30px rgba(0,0,0,0.6); margin-bottom: var(--space-m); }
+.hero__names span { display: block; font-size: 0.45em; color: var(--honey); margin: 0.15em 0; }
+.hero__date { font: 600 var(--step-1) / 1.5 var(--font-stone); color: var(--honey); letter-spacing: 0.04em; }
+.hero__line { font-style: italic; margin-bottom: var(--space-m); }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(23,17,11,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--umber-2); }
+.nav ul { list-style: none; margin: 0 auto; padding: 0 var(--space-s); max-width: var(--wrap); height: var(--nav-h); display: flex; align-items: center; gap: var(--space-m); overflow-x: auto; scrollbar-width: none; }
+.nav ul::-webkit-scrollbar { display: none; }
+.nav li { flex: none; }
+.nav a { text-decoration: none; font: 600 var(--step--1) / 1 var(--font-stone); letter-spacing: 0.06em; color: var(--limestone); }
+.nav a:hover, .nav .nav__rsvp { color: var(--honey); }
+@media (min-width: 52rem) { .nav ul { justify-content: center; } }
+
+/* Countdown */
+.countdown { text-align: center; padding: var(--space-l) var(--space-m); background: var(--umber); }
+.countdown__title { font-size: var(--step-1); color: var(--honey); }
+.countdown__clock { display: flex; justify-content: center; gap: clamp(1rem, 5vw, 3.5rem); }
+.countdown__clock div { display: grid; }
+.countdown__clock div + div { border-left: 1px solid var(--umber-2); padding-left: clamp(1rem, 5vw, 3.5rem); }
+.countdown__clock span { font: 600 clamp(2.2rem, 1.5rem + 3vw, 3.6rem) / 1 var(--font-stone); color: var(--calcite); font-variant-numeric: tabular-nums; }
+.countdown__clock small { font-size: var(--step--1); color: var(--limestone); }
+
+/* Photo bands between sections */
+.band { height: clamp(14rem, 38vw, 28rem); background-position: center; background-size: cover; background-repeat: no-repeat; }
+.band--short { height: clamp(10rem, 24vw, 18rem); }
+
+/* ---------- Us: formations with cave signs ---------- */
+.us { padding: var(--space-xl) 0; }
+.formations { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-m); margin-top: var(--space-l); }
+@media (min-width: 60rem) { .formations { grid-template-columns: repeat(4, 1fr); } }
+.formation { margin: 0; }
+.formation img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.sign {
+  margin: -1.4rem 0.6rem 0; position: relative; padding: 0.8rem 0.9rem; background: var(--umber); border: 1px solid var(--ochre);
+  box-shadow: 0 10px 20px -12px #000; font-size: var(--step--1); line-height: 1.45;
+}
+.sign strong { display: block; font: 700 var(--step-0) / 1.2 var(--font-stone); color: var(--honey); letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+
+/* ---------- Schedule ---------- */
+.schedule { padding: var(--space-xl) 0; background: var(--umber); }
+.day { font-size: var(--step-1); color: var(--honey); margin: var(--space-l) 0 var(--space-s); padding-bottom: 0.4rem; border-bottom: 1px solid var(--umber-2); }
+.tickets { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.ticket { display: grid; grid-template-columns: 1fr; gap: 0.2rem; padding: var(--space-s) 0; }
+@media (min-width: 44rem) { .ticket { grid-template-columns: 11rem 1fr; gap: var(--space-m); } }
+.ticket__time { margin: 0; font: 600 var(--step-0) / 1.4 var(--font-stone); color: var(--calcite); }
+.ticket__body h4 { font-size: var(--step-1); margin-bottom: 0.2rem; }
+.ticket__body p { margin: 0 0 0.25rem; }
+.ticket__note { color: var(--honey); font-size: var(--step--1); font-weight: 700; }
+.dress { margin-top: var(--space-l); padding: var(--space-m); border: 1px solid var(--ochre); max-width: 44rem; }
+.dress strong { color: var(--honey); }
+
+/* ---------- Locations ---------- */
+.locations { padding: var(--space-xl) 0; }
+.locations__grid { display: grid; gap: var(--space-l); }
+@media (min-width: 54rem) { .locations__grid { grid-template-columns: 1fr 1.3fr; } }
+.venues { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-m); }
+.venue { border-left: 2px solid var(--ochre); padding-left: var(--space-m); }
+.venue h3 { color: var(--honey); margin-bottom: 0.2rem; }
+.venue__name { font-weight: 700; color: var(--calcite); margin-bottom: 0.2rem; }
+.venue p { margin-bottom: 0.2rem; }
+.map { min-height: 24rem; border-radius: 2px; }
+.map .leaflet-tile-pane { filter: sepia(0.45) saturate(0.8) brightness(0.92); }
+.leaflet-container { font-family: var(--font-body); }
+.pin span { display: block; width: 22px; height: 22px; background: var(--ochre); border: 2px solid var(--calcite); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+.pin--venue span { background: var(--ink); }
+.venue-story { display: grid; gap: var(--space-l); align-items: center; margin-top: var(--space-xl); }
+@media (min-width: 54rem) { .venue-story { grid-template-columns: 0.8fr 1.2fr; } }
+.venue-story figure { margin: 0; }
+.venue-story img { width: 100%; height: auto; max-height: 32rem; object-fit: cover; }
+.venue-story h3 { font-size: var(--step-2); }
+
+/* ---------- Stay: calcite page for easy reading ---------- */
+.stay { padding: var(--space-xl) 0; background: var(--calcite); color: var(--ink); }
+.stay h2, .stay h3, .stay h4 { color: var(--ink); }
+.stay__group { margin: var(--space-l) 0 var(--space-s); color: var(--ochre) !important; }
+.hotels, .rentals-list { list-style: none; margin: 0 0 var(--space-m); padding: 0; display: grid; gap: var(--space-s); }
+@media (min-width: 44rem) { .hotels, .rentals-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .hotels { grid-template-columns: repeat(4, 1fr); } .rentals-list { grid-template-columns: repeat(3, 1fr); } .rentals-list--four { grid-template-columns: repeat(4, 1fr); } }
+.hotel, .rental { background: #fff; padding: var(--space-m); border-top: 3px solid var(--ochre); position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.hotel__meta { color: var(--ochre); font-weight: 700; font-size: var(--step--1); margin-bottom: 0.4rem; }
+.hotel p, .rental p { font-size: var(--step--1); }
+.hotel .btn, .rental .link { margin-top: auto; }
+.rental h4 { padding-right: 4.5rem; margin-bottom: 0.3rem; }
+.rental__site { position: absolute; top: var(--space-m); right: var(--space-m); font-size: 0.72rem; font-weight: 700; background: var(--ink); color: var(--calcite); padding: 0.15rem 0.5rem; border-radius: 999px; }
+.stay .link { color: var(--ink); }
+.stay .btn--ghost { color: var(--ink); border-color: var(--ink); }
+.stay .btn--ghost:hover { background: var(--ink); color: var(--calcite); }
+.rentals { margin-top: var(--space-l); }
+.map--stay { min-height: 26rem; margin: var(--space-l) 0 var(--space-xs); }
+.map-key { font-size: var(--step--1); display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.key { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; }
+.key--stay { background: var(--ochre); }
+.key--venue { background: var(--ink); margin-left: 0.6rem; }
+
+/* ---------- Travel ---------- */
+.travel { padding: var(--space-xl) 0; background: var(--umber); }
+.travel__list { margin: var(--space-m) 0 0; display: grid; gap: var(--space-m) var(--space-l); }
+@media (min-width: 44rem) { .travel__list { grid-template-columns: repeat(2, 1fr); } }
+.travel__list dt { font: 600 var(--step-1) / 1.2 var(--font-stone); color: var(--honey); margin-bottom: 0.3rem; }
+.travel__list dd { margin: 0; }
+
+/* ---------- Registry ---------- */
+.registry { padding: var(--space-xl) 0; text-align: center; }
+.registry .lede { margin: 0 auto var(--space-l); }
+
+/* ---------- RSVP ---------- */
+.rsvp { padding: var(--space-xl) 0; background: var(--umber); }
+.rsvp-form { margin-top: var(--space-l); display: grid; gap: var(--space-m); }
+.field { border: 0; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.field label, .field legend { font-weight: 700; font-size: var(--step--1); padding: 0; color: var(--calcite); }
+.field legend { margin-bottom: 0.4rem; }
+.rsvp input[type="text"], .rsvp input[type="email"], .rsvp select, .rsvp textarea { width: 100%; font: inherit; color: var(--calcite); background: var(--shadow); border: 1px solid var(--umber-2); border-radius: 2px; padding: 0.75rem 0.9rem; }
+.rsvp select option { color: var(--ink); }
+.rsvp input:focus-visible, .rsvp select:focus-visible, .rsvp textarea:focus-visible { border-color: var(--honey); outline: none; }
+.choice { display: flex !important; align-items: center; gap: 0.6rem; font-weight: 400 !important; font-size: var(--step-0) !important; color: var(--limestone) !important; }
+.choice input { accent-color: var(--honey); width: 1.1rem; height: 1.1rem; }
+.if-yes { display: grid; gap: var(--space-m); }
+.if-yes[hidden] { display: none; }
+.rsvp-form .btn { justify-self: start; }
+.form-status { min-height: 1.5em; margin: 0; color: var(--honey); }
+
+/* ---------- Footer ---------- */
+.footer { text-align: center; padding: var(--space-l) var(--space-m); color: var(--limestone); }
+.footer__names { font: 700 2.2rem / 1.1 var(--font-stone); color: var(--calcite); margin-bottom: 0.4rem; }
+.footer p { margin-bottom: 0.3rem; }
+.credit { font-size: 0.8rem; opacity: 0.75; margin-top: var(--space-s); }
+
+/* Placeholder flags (remove "show-placeholders" from <body> to hide) */
+.show-placeholders .ph { outline: 2px dashed #e3a33a; outline-offset: 2px; }
+:where(.show-placeholders .ph) { position: relative; }
+.show-placeholders .ph::before { content: attr(data-ph); position: absolute; z-index: 5; top: 0; left: 0; transform: translateY(-100%); background: #e3a33a; color: #1c0d10; font: 700 0.68rem/1.3 var(--font-body); padding: 0.15rem 0.4rem; white-space: nowrap; max-width: 90vw; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.map-key { gap: 0.4rem 1.2rem; }
+.key-item { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
+.key--venue { margin-left: 0; }
+.key-note { flex-basis: 100%; }

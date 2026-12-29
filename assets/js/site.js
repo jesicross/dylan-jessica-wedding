@@ -56,24 +56,27 @@ document.documentElement.classList.add('js');
   });
 })();
 
-/* Map of venues (Leaflet + OpenStreetMap, no API key) */
+/* Maps (Leaflet + OpenStreetMap, no API key). Each .map[data-pins] pins the elements its selector matches. */
 (function () {
-  var el = document.getElementById('map');
-  if (!el || !window.L) return;
-  var pins = [].slice.call(document.querySelectorAll('.venue[data-lat]'));
-  var map = L.map(el, { scrollWheelZoom: false });
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }).addTo(map);
-  var icon = L.divIcon({ className: 'pin', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 22] });
-  var bounds = [];
-  pins.forEach(function (v) {
-    var ll = [parseFloat(v.dataset.lat), parseFloat(v.dataset.lng)];
-    bounds.push(ll);
-    L.marker(ll, { icon: icon, title: v.dataset.name }).addTo(map).bindPopup(v.dataset.name);
+  if (!window.L) return;
+  document.querySelectorAll('.map[data-pins]').forEach(function (el) {
+    var items = [].slice.call(document.querySelectorAll(el.dataset.pins));
+    if (!items.length) return;
+    var map = L.map(el, { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    var bounds = [];
+    items.forEach(function (v) {
+      var ll = [parseFloat(v.dataset.lat), parseFloat(v.dataset.lng)];
+      var kind = v.classList.contains('venue') ? 'pin pin--venue' : 'pin pin--stay';
+      var icon = L.divIcon({ className: kind, html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 22] });
+      bounds.push(ll);
+      L.marker(ll, { icon: icon, title: v.dataset.name }).addTo(map).bindPopup(v.dataset.name);
+    });
+    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
   });
-  if (bounds.length) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
 })();
 
 /* RSVP: posts to a Google Apps Script web app that writes to her Google Sheet */

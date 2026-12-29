@@ -8,7 +8,7 @@
   --ink: #2a1a1d;
 
   --font-script: "Mrs Saint Delafield", cursive;
-  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-display: "Young Serif", Georgia, serif;
   --font-body: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
 
   --step--1: 0.875rem;
@@ -256,29 +256,13 @@ a { color: inherit; }
 .hero::before {
   content: ""; position: absolute; inset: -50%; z-index: 1; pointer-events: none; opacity: 0.18;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.9s steps(4) infinite;
 }
 @keyframes grain { 0% { transform: translate(0,0); } 25% { transform: translate(-3%,2%); } 50% { transform: translate(2%,-3%); } 75% { transform: translate(-2%,-1%); } }
 .hero__text { z-index: 2; }
 
-/* Marquee bulbs around the countdown */
-.countdown { position: relative; padding: calc(var(--space-l) + 1.2rem) var(--space-m); }
-.countdown::before, .countdown::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 14px;
-  background: radial-gradient(circle at 7px 7px, #ffe9b0 0 3.5px, rgba(255,214,140,0.35) 4.5px, transparent 7px) 0 0 / 28px 14px repeat-x;
-  filter: drop-shadow(0 0 4px rgba(255,210,130,0.8));
-  animation: chase 1.2s steps(2) infinite;
-}
-.countdown::before { top: 10px; }
-.countdown::after { bottom: 10px; animation-delay: -0.6s; }
-@keyframes chase { to { background-position: 14px 0; } }
 
-/* Camera flash as the strip develops */
-.booth__flash { position: absolute; inset: -40%; background: radial-gradient(circle, #fff 0 30%, transparent 70%); opacity: 0; pointer-events: none; z-index: 3; }
-.js .strip.is-developed + .strip__stamp + .booth__flash { animation: flash 1.4s ease-out 4; }
-@keyframes flash { 0% { opacity: 0; } 6% { opacity: 0.95; } 30% { opacity: 0; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero::before, .countdown::before, .countdown::after, .booth__flash { animation: none !important; }
+  .hero::before { animation: none !important; }
 }
 
 /* Stay: hotels and rentals */
@@ -295,3 +279,40 @@ a { color: inherit; }
 .rental p { font-size: var(--step--1); margin-bottom: 0.5rem; }
 .rental__site { position: absolute; top: var(--space-m); right: var(--space-m); font-size: 0.72rem; font-weight: 500; color: var(--print); background: var(--wine); padding: 0.15rem 0.5rem; border-radius: 999px; }
 .rentals { margin-top: var(--space-l); }
+
+/* ---------- Round 2 fixes ---------- */
+/* Countdown: clean numerals divided by hairlines */
+.countdown { padding: var(--space-l) var(--space-m); }
+.countdown__clock div + div { border-left: 1px solid rgba(241,238,236,0.3); padding-left: clamp(1rem, 4vw, 3rem); }
+/* Sturdier headings */
+h1, h2, h3, h4 { font-weight: 600; }
+h2 { letter-spacing: -0.01em; }
+.hero__kicker, .hero__date { font-weight: 500; }
+body { font-weight: 400; }
+.ticket__time { font-weight: 500; }
+/* Bigger proposal polaroids */
+.polaroids { gap: var(--space-l); flex-wrap: wrap; }
+.polaroid { width: clamp(11rem, 42%, 17rem); padding: 0.8rem 0.8rem 0; }
+.polaroid figcaption { font-size: 2.4rem; }
+/* Buttons line up at the bottom of each card */
+.hotel, .rental { display: flex; flex-direction: column; align-items: flex-start; }
+.hotel .btn, .rental .link { margin-top: auto; }
+.hotel p:last-of-type, .rental p { margin-bottom: var(--space-s); }
+/* Places to stay map */
+.map--stay { min-height: 26rem; margin: var(--space-l) 0 var(--space-xs); }
+.map-key { font-size: var(--step--1); color: var(--silver-ink); display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.key { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; }
+.key--stay { background: var(--wine); }
+.key--venue { background: var(--darkroom); margin-left: 0.6rem; }
+.pin--venue span { background: var(--darkroom); }
+.ticket { --stub: 9rem; }
+.ticket__time { font-size: var(--step-0); line-height: 1.35; }
+@media (max-width: 30rem) { .ticket { --stub: 6.5rem; } .ticket__time { font-size: var(--step--1); } }
+.map-key { gap: 0.4rem 1.2rem; }
+.key-item { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
+.key--venue { margin-left: 0; }
+.key-note { flex-basis: 100%; }
+/* Young Serif has one weight (400) and no italic; keep it upright and unbolded */
+h1, h2, h3, h4, .ticket__time, .hero__kicker, .hero__date { font-weight: 400; font-synthesis: none; }
+.stay__group, .day { font-style: normal; }
+.hero__kicker, .venue h3 { font-style: normal; }
