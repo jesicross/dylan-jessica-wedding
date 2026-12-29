@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Name &amp; Name | October 9, 2027</title>
+  <meta name="description" content="Everything you need for our wedding: schedule, locations, places to stay, travel, registry and RSVP.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Libre+Franklin:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+</head>
+<body class="show-placeholders">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <figure class="hero__photo ph" data-ph="Photo: black-and-white portrait of the couple (landscape, 2400px wide)">
+      <div class="photo-blank" role="img" aria-label="Photo of the couple"></div>
+    </figure>
+    <div class="hero__text">
+      <p class="hero__kicker">We're getting married</p>
+      <h1 class="names ph" data-ph="Couple's names">Name <span class="amp">&amp;</span> Name</h1>
+      <p class="hero__date ph" data-ph="Date and city">Saturday, October 9, 2027 <span class="sep" aria-hidden="true">|</span> Town, State</p>
+      <button class="btn btn--light" type="button" id="song-toggle" aria-pressed="false" hidden>
+        <span class="song-icon" aria-hidden="true"></span><span class="song-label">Play our song</span>
+      </button>
+      <audio id="song" src="/assets/music/our-song.mp3" preload="none" loop></audio>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Sections">
+    <ul>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#stay">Stay</a></li>
+      <li><a href="#travel">Travel</a></li>
+      <li><a href="#registry">Registry</a></li>
+      <li><a href="#rsvp" class="nav__rsvp">RSVP</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <section class="countdown" aria-labelledby="countdown-title" data-date="2027-10-09T16:00:00">
+      <h2 id="countdown-title" class="countdown__title">Days until we say <span class="script">I do</span></h2>
+      <div class="countdown__clock" aria-live="off">
+        <div><span data-unit="days">000</span><small>Days</small></div>
+        <div><span data-unit="hours">00</span><small>Hours</small></div>
+        <div><span data-unit="minutes">00</span><small>Minutes</small></div>
+        <div><span data-unit="seconds">00</span><small>Seconds</small></div>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="booth" aria-label="Photo booth strip">
+        <div class="booth__frame">
+          <ol class="strip">
+            <li class="ph" data-ph="Strip photo 1 (portrait 3:4)"><div class="photo-blank" role="img" aria-label="Photo booth shot 1"></div></li>
+            <li class="ph" data-ph="Strip photo 2"><div class="photo-blank" role="img" aria-label="Photo booth shot 2"></div></li>
+            <li class="ph" data-ph="Strip photo 3"><div class="photo-blank" role="img" aria-label="Photo booth shot 3"></div></li>
+            <li class="ph" data-ph="Strip photo 4"><div class="photo-blank" role="img" aria-label="Photo booth shot 4"></div></li>
+          </ol>
+          <p class="strip__stamp ph" data-ph="Date stamp">10.09.27</p>
+        </div>
+      </div>
+      <div class="story__text">
+        <h2 id="story-title">Our story</h2>
+        <div class="ph" data-ph="Story: 2 or 3 short paragraphs">
+          <p>We met on an ordinary Tuesday that turned out to be anything but. One of us was late, the other was patient, and somewhere between the first coffee and the last train home we both knew.</p>
+          <p>Years of road trips, burnt dinners and far too many photo booths later, we're making it official. We can't wait to celebrate with the people who made the story worth telling.</p>
+        </div>
+        <div class="polaroids">
+          <figure class="polaroid ph" data-ph="Childhood photo, partner 1">
+            <div class="photo-blank" role="img" aria-label="Childhood photo"></div>
+            <figcaption class="script">Name</figcaption>
+          </figure>
+          <figure class="polaroid ph" data-ph="Childhood photo, partner 2">
+            <div class="photo-blank" role="img" aria-label="Childhood photo"></div>
+            <figcaption class="script">Name</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap">
+        <h2 id="schedule-title">Schedule of events</h2>
+        <p class="lede">All times are local. Shuttle details are under Travel.</p>
+
+        <h3 class="day ph" data-ph="Day 1 date">Friday, October 8</h3>
+        <ol class="tickets">
+          <li class="ticket ph" data-ph="Event">
+            <p class="ticket__time">7:00 pm</p>
+            <div class="ticket__body">
+              <h4>Welcome drinks</h4>
+              <p>Venue name, street address</p>
+              <p class="ticket__note">Casual. Come say hello.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="day ph" data-ph="Day 2 date">Saturday, October 9</h3>
+        <ol class="tickets">
+          <li class="ticket ph" data-ph="Event">
+            <p class="ticket__time">4:00 pm</p>
+            <div class="ticket__body">
+              <h4>Ceremony</h4>
+              <p>Ceremony venue, street address</p>
+              <p class="ticket__note">Please arrive by 3:40 pm.</p>
+            </div>
+          </li>
+          <li class="ticket ph" data-ph="Event">
+            <p class="ticket__time">5:00 pm</p>
+            <div class="ticket__body">
+              <h4>Cocktail hour</h4>
+              <p>Reception venue, street address</p>
+            </div>
+          </li>
+          <li class="ticket ph" data-ph="Event">
+            <p class="ticket__time">6:00 pm</p>
+            <div class="ticket__body">
+              <h4>Dinner and dancing</h4>
+              <p>Reception venue</p>
+              <p class="ticket__note">Last dance at 11:00 pm.</p>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="day ph" data-ph="Day 3 date">Sunday, October 10</h3>
+        <ol class="tickets">
+          <li class="ticket ph" data-ph="Event">
+            <p class="ticket__time">10:00 am</p>
+            <div class="ticket__body">
+              <h4>Farewell brunch</h4>
+              <p>Venue name, street address</p>
+            </div>
+          </li>
+        </ol>
+        <p class="dress ph" data-ph="Dress code"><strong>Dress code:</strong> Black tie optional. The ceremony is outdoors on grass.</p>
+      </div>
+    </section>
+
+    <section class="locations" id="locations" aria-labelledby="locations-title">
+      <div class="wrap">
+        <h2 id="locations-title">Locations</h2>
+        <div class="locations__grid">
+          <ul class="venues">
+            <li class="venue ph" data-ph="Ceremony venue, address, map coordinates" data-lat="39.9526" data-lng="-75.1652" data-name="Ceremony venue">
+              <h3>Ceremony</h3>
+              <p class="venue__name">Ceremony venue name</p>
+              <p>123 Street Name<br>Town, State 00000</p>
+              <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Ceremony+venue" target="_blank" rel="noopener">Get directions</a>
+            </li>
+            <li class="venue ph" data-ph="Reception venue, address, map coordinates" data-lat="39.9496" data-lng="-75.1503" data-name="Reception venue">
+              <h3>Reception</h3>
+              <p class="venue__name">Reception venue name</p>
+              <p>456 Street Name<br>Town, State 00000</p>
+              <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Reception+venue" target="_blank" rel="noopener">Get directions</a>
+            </li>
+            <li class="venue ph" data-ph="Welcome drinks and brunch venue" data-lat="39.9556" data-lng="-75.1700" data-name="Welcome drinks and brunch">
+              <h3>Welcome drinks and brunch</h3>
+              <p class="venue__name">Venue name</p>
+              <p>789 Street Name<br>Town, State 00000</p>
+              <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Venue+name" target="_blank" rel="noopener">Get directions</a>
+            </li>
+          </ul>
+          <div class="map ph" data-ph="Map pins use placeholder coordinates" id="map" role="region" aria-label="Map of wedding locations"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stay" id="stay" aria-labelledby="stay-title">
+      <div class="wrap">
+        <h2 id="stay-title">Places to stay</h2>
+        <p class="lede">We've held rooms at two hotels near the venues. Book by <span class="ph" data-ph="Room block deadline">September 1</span> to get our rate.</p>
+        <ul class="hotels">
+          <li class="hotel ph" data-ph="Hotel 1: name, distance, rate, block code, booking link">
+            <h3>Hotel name</h3>
+            <p class="hotel__meta">5 minutes from the ceremony</p>
+            <p>Group rate $000/night. Use code <strong>CODE</strong> or mention our names.</p>
+            <a class="btn" href="#" target="_blank" rel="noopener">Book this hotel</a>
+          </li>
+          <li class="hotel ph" data-ph="Hotel 2">
+            <h3>Hotel name</h3>
+            <p class="hotel__meta">10 minutes from the reception</p>
+            <p>Group rate $000/night. Book with the link to get the rate.</p>
+            <a class="btn" href="#" target="_blank" rel="noopener">Book this hotel</a>
+          </li>
+        </ul>
+        <div class="rentals">
+          <h3>Rentals for groups and families</h3>
+          <p>These links open searches already set to the wedding weekend.</p>
+          <div class="btn-row ph" data-ph="Town and dates for rental searches">
+            <a class="btn btn--ghost" href="https://www.airbnb.com/s/Town--State/homes?checkin=2027-10-08&amp;checkout=2027-10-10" target="_blank" rel="noopener">Search Airbnb</a>
+            <a class="btn btn--ghost" href="https://www.vrbo.com/search?destination=Town%2C%20State&amp;startDate=2027-10-08&amp;endDate=2027-10-10" target="_blank" rel="noopener">Search VRBO</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="travel" id="travel" aria-labelledby="travel-title">
+      <div class="wrap">
+        <h2 id="travel-title">Travel</h2>
+        <dl class="travel__list">
+          <div class="ph" data-ph="Airports">
+            <dt>Flying in</dt>
+            <dd>The closest airport is Airport Name (ABC), about 25 minutes away. Airport Name (XYZ) is 50 minutes away and often cheaper.</dd>
+          </div>
+          <div class="ph" data-ph="Driving and parking">
+            <dt>Driving and parking</dt>
+            <dd>Free parking at both venues. The reception venue has a valet starting at 4:30 pm.</dd>
+          </div>
+          <div class="ph" data-ph="Shuttle">
+            <dt>Shuttle</dt>
+            <dd>A shuttle leaves both hotels at 3:15 pm and runs back every 30 minutes from 9:00 pm until the end of the night.</dd>
+          </div>
+          <div class="ph" data-ph="Rideshare and taxis">
+            <dt>Rideshare and taxis</dt>
+            <dd>Uber and Lyft work well in town. Book a ride home ahead of time on Saturday night.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="registry" id="registry" aria-labelledby="registry-title">
+      <div class="wrap">
+        <h2 id="registry-title">Registry</h2>
+        <p class="lede">Having you there is the gift. If you'd like to give something more, here's where we're registered.</p>
+        <div class="btn-row btn-row--center ph" data-ph="Registry links">
+          <a class="btn" href="#" target="_blank" rel="noopener">Registry one</a>
+          <a class="btn" href="#" target="_blank" rel="noopener">Registry two</a>
+          <a class="btn btn--ghost" href="#" target="_blank" rel="noopener">Honeymoon fund</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="wrap wrap--narrow">
+        <h2 id="rsvp-title">RSVP</h2>
+        <p class="lede">Please reply by <span class="ph" data-ph="RSVP deadline">August 15, 2027</span>. One reply per invitation.</p>
+        <form class="rsvp-form" id="rsvp-form" data-endpoint="" novalidate>
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <fieldset class="field">
+            <legend>Will you be there?</legend>
+            <label class="choice"><input type="radio" name="attending" value="Yes" required> Joyfully accepts</label>
+            <label class="choice"><input type="radio" name="attending" value="No"> Regretfully declines</label>
+          </fieldset>
+          <div class="if-yes">
+            <div class="field">
+              <label for="f-guests">Number of guests, including you</label>
+              <select id="f-guests" name="guests">
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-plusone">Guest names</label>
+              <input id="f-plusone" name="guest_names" type="text" placeholder="Everyone in your party">
+            </div>
+            <fieldset class="field ph" data-ph="Meal options">
+              <legend>Dinner choice</legend>
+              <label class="choice"><input type="radio" name="meal" value="Beef"> Beef</label>
+              <label class="choice"><input type="radio" name="meal" value="Fish"> Fish</label>
+              <label class="choice"><input type="radio" name="meal" value="Vegetarian"> Vegetarian</label>
+            </fieldset>
+            <div class="field">
+              <label for="f-diet">Allergies or dietary needs</label>
+              <input id="f-diet" name="dietary" type="text">
+            </div>
+            <div class="field">
+              <label for="f-song">A song that will get you dancing</label>
+              <input id="f-song" name="song" type="text">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-note">A note for us</label>
+            <textarea id="f-note" name="note" rows="3"></textarea>
+          </div>
+          <button class="btn btn--light" type="submit">Send RSVP</button>
+          <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="names names--small ph" data-ph="Couple's names">Name &amp; Name</p>
+    <p class="ph" data-ph="Date">October 9, 2027</p>
+    <p class="footer__q">Questions? Text <span class="ph" data-ph="Contact phone or email">000-000-0000</span>.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/assets/js/site.js?v=1"></script>
+</body>
+</html>

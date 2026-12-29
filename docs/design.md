@@ -1,0 +1,30 @@
+# Wedding website: design (Dec 29 2026)
+
+For Jess's friend (couple TBD). Placeholders until she sends details.
+
+## Intent
+A phone-first wedding site in the burgundy photo-booth mood of four Etsy Canva templates she liked
+(VowVells, StudioHouseofV, EverHundred, AmourBloomStudio). Original design, not a copy of any of them.
+
+## Guests need to find
+Schedule of events, locations, places to stay (hotels, Airbnb, VRBO), travel, registry, RSVP.
+
+## Approaches
+- A. One custom scrolling page, RSVP into a Google Sheet she owns, free hosting. **Picked** (recommended; Jess went ahead on it).
+- B. Same design split into pages. More tapping on phones.
+- C. Buy a $10 to $21 Canva template. Not her own design, RSVP locked in Canva.
+
+## Design
+- Palette: oxblood #5E0B15, wine #7A1322, darkroom #1C0D10, print white #F1EEEC, chrome #C7CBD1, silver ink #8E8A8C.
+- Type: Mrs Saint Delafield (names only), Bodoni Moda (headings), Libre Franklin (body).
+- The one bold thing: a chrome photo-booth strip whose four frames "develop" from black when scrolled into view.
+  Everything else stays quiet.
+- Sections: hero (B&W photo, names, date, play our song) > countdown > story with photo strip > schedule
+  (ticket stubs) > locations (cards + Leaflet/OSM pin map) > stay (hotel cards + prefilled Airbnb/VRBO search
+  links) > travel > registry > RSVP form > footer.
+- RSVP posts to a Google Apps Script web app (apps-script/Code.gs) that appends a row and emails her.
+- Placeholders are outlined with a badge; remove the `show-placeholders` class on <body> to hide them.
+
+## Left to fill
+Names, date, venues + coordinates, schedule, hotels/blocks, town for rental links, airports, registry links,
+RSVP questions/deadline, 8 to 12 photos, song file, domain.
