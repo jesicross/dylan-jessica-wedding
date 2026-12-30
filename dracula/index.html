@@ -6,41 +6,53 @@
   <title>Dylan &amp; Jessica | June 9, 2027</title>
   <meta name="robots" content="noindex">
   <meta name="description" content="Everything you need for our wedding: schedule, locations, places to stay, travel, registry and RSVP.">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');if(!location.hash)document.documentElement.classList.add('at-gate');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&amp;family=Manufacturing+Consent&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&amp;text=0123456789&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="../assets/css/dracula.css?v=1">
+  <link rel="stylesheet" href="../assets/css/dracula.css?v=2">
 </head>
 <body class="theme-dracula">
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="The front gate">
+    <div class="gate__scene" aria-hidden="true">
+      <img class="gate__road" src="../assets/img/dracula/castle-road.webp?v=1" alt="" width="1600" height="2400">
+      <span class="fog fog--1"></span>
+      <div class="gate__iron">
+        <img class="gate__pillar gate__pillar--l" src="../assets/img/dracula/pillar-left.svg?v=1" alt="">
+        <img class="gate__pillar gate__pillar--r" src="../assets/img/dracula/pillar-right.svg?v=1" alt="">
+        <img class="gate__arch" src="../assets/img/dracula/overthrow.svg?v=1" alt="">
+        <img class="gate__leaf gate__leaf--l" src="../assets/img/dracula/gate-left.svg?v=1" alt="">
+        <img class="gate__leaf gate__leaf--r" src="../assets/img/dracula/gate-right.svg?v=1" alt="">
+        <img class="gate__roses gate__roses--l" src="../assets/img/dracula/roses.webp?v=1" alt="">
+        <img class="gate__roses gate__roses--r" src="../assets/img/dracula/roses.webp?v=1" alt="">
+      </div>
+      <span class="fog fog--2"></span>
+    </div>
+    <div class="gate__words">
+      <p class="gate__names">Dylan <small>&amp;</small> Jessica</p>
+      <p class="gate__date">Wednesday, June 9, 2027</p>
+    </div>
+    <button class="gate__open" type="button" id="gate-open"><span class="btn">Enter</span></button>
+  </div>
+  <div class="nave" aria-hidden="true"></div>
+
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="hero" id="top">
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <p class="hero__pre">Enter freely and of your own will.</p>
-        <h1 class="hero__names" aria-label="Dylan &amp; Jessica"><span>Dylan</span> <span><small>&amp;</small> Jessica</span></h1>
-        <p class="hero__what">are getting married in a cave.</p>
-        <p class="hero__when">Wednesday, June 9, 2027<br>Luray Caverns, Virginia</p>
-        <p class="hero__line">We're so excited to celebrate our big day with you. Let's get weird.</p>
-        <div class="btn-row">
-          <a class="btn" href="#rsvp">RSVP</a>
-          <a class="btn btn--ghost" href="#stay">Book your stay</a>
-          <button class="btn btn--ghost" type="button" id="song-toggle" aria-pressed="false" hidden><span class="song-label">Play our song</span></button>
-        </div>
-        <audio id="song" src="../assets/music/our-song.mp3" preload="none" loop></audio>
+    <div class="wrap">
+      <p class="hero__pre">Enter freely and of your own will.</p>
+      <h1 class="hero__names" aria-label="Dylan &amp; Jessica"><span>Dylan</span> <span><small>&amp;</small></span> <span>Jessica</span></h1>
+      <p class="hero__what">are getting married in a cave.</p>
+      <p class="hero__when">Wednesday, June 9, 2027<br>Luray Caverns, Virginia</p>
+      <p class="hero__line">We're so excited to celebrate our big day with you. Let's get weird.</p>
+      <div class="btn-row">
+        <a class="btn" href="#rsvp">RSVP</a>
+        <a class="btn btn--ghost" href="#stay">Book your stay</a>
+        <button class="btn btn--ghost" type="button" id="song-toggle" aria-pressed="false" hidden><span class="song-label">Play our song</span></button>
       </div>
-      <button class="portal" type="button" id="doors" aria-expanded="false" aria-label="Castle doors. Behind them, Dylan and Jessica dressed in black for a night out.">
-        <span class="portal__in" aria-hidden="true"><img src="../assets/img/photos/city-night.webp" alt="" width="1280" height="1600"></span>
-        <img class="portal__frame" src="../assets/img/dracula/frame.svg?v=1" alt="" width="600" height="910">
-        <img class="leaf leaf--l" src="../assets/img/dracula/door-left.svg?v=1" alt="" width="210" height="748">
-        <img class="leaf leaf--r" src="../assets/img/dracula/door-right.svg?v=1" alt="" width="210" height="748">
-        <img class="portal__roses" src="../assets/img/dracula/garland.svg?v=1" alt="" width="680" height="950">
-        <span class="flames" aria-hidden="true"><i class="flame" style="left:13.53%;top:77.89%;animation-delay:-0.00s"></i><i class="flame" style="left:19.41%;top:84.21%;animation-delay:-0.37s"></i><i class="flame" style="left:8.82%;top:85.47%;animation-delay:-0.74s"></i><i class="flame" style="left:87.06%;top:81.05%;animation-delay:-1.11s"></i><i class="flame" style="left:92.06%;top:86.53%;animation-delay:-1.48s"></i></span>
-      </button>
-      <p class="sr" id="doors-status" role="status"></p>
+      <audio id="song" src="../assets/music/our-song.mp3" preload="none" loop></audio>
     </div>
   </header>
 
@@ -74,13 +86,7 @@
     <section class="us" id="us" aria-labelledby="us-title">
       <div class="wrap">
         <div class="us__top">
-          <div class="us__mirror">
-            <button class="mirror" type="button" id="mirror" aria-pressed="false" aria-describedby="mirror-note" aria-label="A gilded mirror. Dylan and Jessica are in it, for now.">
-              <span class="mirror__glass" aria-hidden="true"><img class="mirror__empty" src="../assets/img/luray/stalactites.webp" alt="" loading="lazy" width="2000" height="1500"><img class="mirror__us" src="../assets/img/photos/bar-lights.webp" alt="" loading="lazy" width="1280" height="1600"></span>
-              <img class="mirror__frame" src="../assets/img/dracula/mirror.svg?v=1" alt="" width="420" height="560">
-            </button>
-            <p class="mirror__note" id="mirror-note" role="status">Tap the mirror. Look closely.</p>
-          </div>
+          <figure class="window"><span class="window__glass"><img src="../assets/img/photos/city-night.webp" alt="Jessica and Dylan dressed in black for a night out" loading="lazy" width="1280" height="1600"></span><img class="window__roses" src="../assets/img/dracula/roses.webp?v=1" alt="" loading="lazy" width="1500" height="562"></figure>
           <div class="us__story">
             <h2 id="us-title">A love that never dies</h2>
             <p class="us__quote">I have crossed oceans of time to find you.</p>
@@ -91,6 +97,13 @@
           <figure class="painting"><img src="../assets/img/photos/proposal-kiss.webp" alt="Jessica kissing Dylan right after he proposed" loading="lazy" width="1179" height="1571"><figcaption>She said yes</figcaption></figure>
           <figure class="painting"><img src="../assets/img/photos/power-pose.webp" alt="Jessica and Dylan striking a pose" loading="lazy" width="1280" height="1600"><figcaption>Lord and lady of the manor</figcaption></figure>
           <figure class="painting"><img src="../assets/img/photos/western-hats.webp" alt="Jessica in a cowboy hat with Dylan" loading="lazy" width="960" height="958"><figcaption>Creatures of the night</figcaption></figure>
+          <div class="us__mirror">
+            <button class="mirror" type="button" id="mirror" aria-pressed="false" aria-describedby="mirror-note" aria-label="A gilded mirror. Dylan and Jessica are in it, for now.">
+              <span class="mirror__glass" aria-hidden="true"><img class="mirror__empty" src="../assets/img/luray/stalactites.webp" alt="" loading="lazy" width="2000" height="1500"><img class="mirror__us" src="../assets/img/photos/bar-lights.webp" alt="" loading="lazy" width="1280" height="1600"></span>
+              <img class="mirror__frame" src="../assets/img/dracula/mirror.webp?v=1" alt="" loading="lazy" width="720" height="1149">
+            </button>
+            <p class="mirror__note" id="mirror-note" role="status">Tap the mirror. Look closely.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -288,7 +301,7 @@
     </section>
     <section class="registry" id="registry" aria-labelledby="registry-title">
       <div class="wrap">
-        <img class="registry__roses" src="../assets/img/dracula/roses.svg?v=1" alt="" width="350" height="180" loading="lazy">
+        <img class="registry__roses" src="../assets/img/dracula/roses.webp?v=1" alt="" width="1500" height="562" loading="lazy">
         <h2 id="registry-title">Registry</h2>
         <p class="lede">Having you there is the gift.</p>
         <p class="tbd">If you'd like to give something more, we're still dusting off the crypt to see what we need. Registry links coming soon.</p>
@@ -355,12 +368,12 @@
     <p class="footer__vow">Till undeath do us part</p>
     <p>Dylan &amp; Jessica. June 9, 2027. Luray, Virginia.</p>
     <p class="footer__q">Questions? <span class="tbd">Our raven is still in training. Contact info coming soon.</span></p>
-    <p><a href="#top">Back to the castle doors</a></p>
-    <p class="credit">Cavern photos by <a href="https://commons.wikimedia.org/wiki/User:Famartin" target="_blank" rel="noopener">Famartin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Skyline Drive photo by <a href="https://commons.wikimedia.org/wiki/File:Sunset_View_from_Skyline_Drive_in_Shenandoah_National_Park.jpg" target="_blank" rel="noopener">TripOfALifestyle.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, tinted red.</p>
+    <p><button class="footer__gate" type="button" id="gate-back">Back to the gates</button></p>
+    <p class="credit">Cavern photos by <a href="https://commons.wikimedia.org/wiki/User:Famartin" target="_blank" rel="noopener">Famartin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Skyline Drive photo by <a href="https://commons.wikimedia.org/wiki/File:Sunset_View_from_Skyline_Drive_in_Shenandoah_National_Park.jpg" target="_blank" rel="noopener">TripOfALifestyle.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.<br>Gate, cathedral, rose and mirror artwork made with free photos from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>.</p>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="../assets/js/site-live.js?v=1"></script>
-  <script src="../assets/js/dracula.js?v=1"></script>
+  <script src="../assets/js/dracula.js?v=2"></script>
 </body>
 </html>

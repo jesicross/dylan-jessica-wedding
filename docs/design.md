@@ -55,7 +55,8 @@ Brief: funky, hip western, "way more yeehaw", not old country, no pink. The firs
 
 Brief: Jessica asked for "dark romance/gothic Dracula vibes".
 
-- Colors: crimson velvet, wine, candle gold, bone, old letter paper. Titles: Manufacturing Consent. Reading text: IM Fell DW Pica, with EB Garamond numbers.
-- Castle doors open onto the couple (once by themselves, then by tap) and let bats out. The mirror loses its reflection when tapped.
+- Colors: fog blue, near black, wine, candle gold, bone, old letter paper. Titles: Manufacturing Consent. Reading text: IM Fell DW Pica, with EB Garamond numbers.
+- Reworked Dec 30 2026 from Jessica's reference photos: the site opens on a full-screen iron gate; tapping it swings the gates open into a cathedral that stays behind every section. A link with a # (like /dracula/#rsvp) skips the gate. The mirror loses its reflection when tapped.
 - Quotes are from the 1897 novel, except "oceans of time" (1992 film).
+- Pexels photos (free license), edited: 10817836 forest road (castle drawn in), 34153112 cathedral, 9951169 rose, 6059749 mirror. The gate is drawn.
 - Runs on `assets/js/site-live.js`, a copy of the live site's script. The RSVP form's `data-endpoint` is empty here on purpose, so preview replies never reach the real guest list.
