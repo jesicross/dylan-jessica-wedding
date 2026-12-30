@@ -4,7 +4,7 @@
    Everything you see is real footage and one real photo. Nothing is cut out or drawn. */
 
 /* ---------- Black, blood, skin and candlelight ---------- */
-.theme-walk { --night: #050304; --blood: #a10d20; --ember: #e0344a; --gilt: #e2b79a; --bone: #f6e9df; --step-2: clamp(1.8rem, 1.6rem + 0.9vw, 2.4rem); background: var(--night); }
+.theme-walk { --night: #050304; --blood: #a10d20; --ember: #e0344a; --gilt: #d3ab62; --bone: #efe5d2; --step-2: clamp(1.8rem, 1.6rem + 0.9vw, 2.4rem); background: var(--night); }
 .theme-walk .btn { background: var(--blood); border-color: var(--blood); color: #fff1e6; }
 .theme-walk .btn:hover { background: var(--bone); border-color: var(--bone); color: #2b0508; }
 .theme-walk .btn--ghost:not(:hover) { background: rgba(5,3,4,0.55); border-color: rgba(246,233,223,0.55); color: var(--bone); }
@@ -17,27 +17,21 @@
 /* ---------- The film: real footage behind the whole page, moved by scrolling ---------- */
 .film { position: fixed; z-index: -1; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; background: #06080f url(../img/dracula/film/p-gates.webp?v=2) 52% 50% / cover no-repeat; }
 .film canvas { display: block; width: 100%; height: 100%; }
-@media (min-aspect-ratio: 3/4) { .film { background-image: url(../img/dracula/film/w-gates.webp?v=2); } }
+@media (min-aspect-ratio: 1/1) { .film { background-image: url(../img/dracula/film/w-gates.webp?v=2); } }
 
-/* ---------- Outside ---------- */
-.walk { position: relative; height: 520vh; height: 520lvh; margin-top: calc(-1 * var(--nav-h) - 4px); }
+/* ---------- The gates, then the cathedral, with the names in front the whole way ---------- */
+.walk { position: relative; height: 480vh; height: 480lvh; margin-top: calc(-1 * var(--nav-h) - 4px); }
 .walk__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
-
-.walk__names, .walk__when, .walk__line { position: absolute; left: 0; right: 0; margin: 0; padding: 0 1rem; text-align: center; text-shadow: 0 0 1.2rem #120206, 0 0.1rem 0.25rem #120206; }
-.walk__names { top: calc(var(--nav-h) + 1.4svh); font: 400 min(23vw, 13svh) / 0.92 var(--font-title); }
+.walk__title { position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--nav-h) + 2.6svh); padding: 0 1rem; text-align: center; text-shadow: 0 0 0.3rem #0a0103, 0 0 1.4rem #0a0103, 0 0 2.6rem #0a0103; }
+.walk__title p { margin: 0; }
+.walk__line { font-style: italic; font-size: clamp(1.35rem, min(6.3vw, 3.4svh), 2.1rem); line-height: 1.2; color: var(--gilt); }
+.walk__names { margin: 3.2svh 0 0; font: 400 min(30vw, 16.5svh) / 0.86 "Pinyon Script", cursive; color: var(--bone); }
 .walk__names span { display: block; white-space: nowrap; }
-.walk__names small { font-size: 0.62em; }
-.walk__when { bottom: calc(100lvh - 100svh + 1.6svh); font-size: clamp(1.2rem, 2.9svh, 1.5rem); line-height: 1.28; }
-.walk__when p { margin: 0; }
-.walk__cue { font-style: italic; color: var(--gilt); }
-.walk__line { top: 30svh; opacity: 0; font: 400 clamp(2.5rem, 11.5vw, 5rem) / 1.02 var(--font-title); text-wrap: balance; }
-@media (min-aspect-ratio: 3/5) {
-  .walk__names { font-size: min(17vw, 13svh); }
-}
-@media (min-aspect-ratio: 1/1) {
-  .walk__names { font-size: min(9.5vw, 17svh); top: calc(var(--nav-h) + 0.5svh); }
-  .walk__names span { display: inline; }
-}
+.walk__names span:last-child { padding-left: 0.16em; }
+.walk__names small { display: block; margin: -0.02em 0 -0.12em; font: 400 0.36em / 1 "IM Fell DW Pica", serif; color: var(--gilt); }
+.walk__when { width: fit-content; margin: 1.2svh auto 0; padding: 1.4svh 3.5rem; background: radial-gradient(closest-side, rgba(8,1,3,0.72), rgba(8,1,3,0.5) 55%, rgba(8,1,3,0)); font-size: clamp(1.25rem, min(5.6vw, 3svh), 1.7rem); line-height: 1.32; }
+.walk__cue { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(100lvh - 100svh + 2.4svh); margin: 0; text-align: center; font-style: italic; font-size: clamp(1.2rem, 2.9svh, 1.5rem); color: var(--gilt); text-shadow: 0 0 0.5rem #0a0103; }
+@media (min-aspect-ratio: 1/1) { .walk__names { font-size: min(17vw, 21svh); } }
 
 /* ---------- Inside ---------- */
 /* A stop on the walk: nothing but the room and a few words */
@@ -102,15 +96,12 @@
 .theme-walk .footer { padding-top: 30vh; background: linear-gradient(rgba(5,3,4,0), rgba(5,3,4,0.8) 40%); }
 
 @media (prefers-reduced-motion: reduce) {
-  .walk { height: 100vh; height: 100svh; } .walk__stage { height: 100svh; } .walk__when { bottom: 1.6svh; } .walk__cue, .walk__line { display: none; }
+  .walk { height: 100vh; height: 100svh; } .walk__stage { height: 100svh; } .walk__cue { display: none; } .film { background-image: url(../img/dracula/film/p-nave.webp?v=3); }
 }
 
 /* the countdown carries its own shade */
 .theme-walk .enter { position: relative; isolation: isolate; }
 .theme-walk .enter::before { content: ""; position: absolute; z-index: -1; inset: -2.5rem -50vw; background: linear-gradient(rgba(5,3,4,0), rgba(5,3,4,0.86) 4rem calc(100% - 4rem), rgba(5,3,4,0)); }
-
-/* the date stays readable where the fence crosses it on wide screens */
-.walk__stage::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(rgba(5,3,4,0), rgba(5,3,4,0.82)); }
 
 /* The RSVP deadline always stays on one line, year included */
 .theme-walk .line { display: block; white-space: nowrap; }

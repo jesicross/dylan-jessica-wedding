@@ -1,16 +1,16 @@
-/* Design 7: the walk. Scrolling moves real footage: the church, red silk, the aisle, the candles. */
+/* Design 7: the walk. Scrolling opens the gates, leads into the red cathedral, then moves real footage: the aisle and the candles. */
 (function () {
   var root = document.documentElement;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s) { return document.querySelector(s); };
-  var walk = $('.walk'), names = $('.walk__names'), when = $('.walk__when'), line = $('.walk__line');
+  var walk = $('.walk'), cue = $('.walk__cue');
   var registry = $('#registry'), rsvp = $('#rsvp');
   var canvas = $('#film'), pen = canvas.getContext('2d');
-  var wide = window.innerWidth / window.innerHeight >= 0.75;
+  var wide = window.innerWidth / window.innerHeight >= 1;
   var from = '../assets/img/dracula/film/' + (wide ? 'w-' : 'p-');
-  var clips = { gates: [], s: [], a: [], z: [] };
-  var counts = { s: 48, a: 90, z: 24 };
-  var W, H, walkEnd, altarFrom, altarTo, last, at = null, running = false;
+  var clips = { plate: [], nave: [], g: [], a: [], z: [] };
+  var counts = { g: 60, a: 90, z: 24 };
+  var W, H, walkEnd, altarFrom, altarTo, last, ratio = 1, at = null, running = false;
 
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function part(v, a, b) { return clamp((v - a) / (b - a), 0, 1); }
@@ -26,17 +26,15 @@
         var img = new Image();
         img.onload = function () { clips[job[0]][job[1]] = img; busy--; wake(); next(); };
         img.onerror = function () { busy--; next(); };
-        img.src = from + job[0] + ('0' + job[1]).slice(-2) + '.webp?v=2';
+        img.src = from + job[0] + (counts[job[0]] ? ('0' + job[1]).slice(-2) : '') + '.webp?v=3';
       })(queue.shift());
     }
   }
   function load() {
-    var hero = new Image();
-    hero.onload = function () { clips.gates[0] = hero; wake(); next(); };
-    hero.onerror = next;
-    hero.src = from + 'gates.webp?v=2';
-    ['s', 'a', 'z'].forEach(function (k) { for (var i = 0; i < counts[k]; i += 8) queue.push([k, i]); });
-    ['s', 'a', 'z'].forEach(function (k) { for (var i = 0; i < counts[k]; i++) if (i % 8) queue.push([k, i]); });
+    queue.push(['plate', 0], ['g', 0], ['nave', 0]);
+    ['g', 'a', 'z'].forEach(function (k) { for (var i = 0; i < counts[k]; i += 8) if (i || k !== 'g') queue.push([k, i]); });
+    ['g', 'a', 'z'].forEach(function (k) { for (var i = 0; i < counts[k]; i++) if (i % 8) queue.push([k, i]); });
+    next();
   }
   function closest(k, i) {
     for (var d = 0; d < 90; d++) { if (clips[k][i - d]) return clips[k][i - d]; if (clips[k][i + d]) return clips[k][i + d]; }
@@ -49,6 +47,17 @@
     pen.globalAlpha = alpha;
     pen.drawImage(img, (W - w) * (fx === undefined ? 0.5 : fx), (H - h) * (fy === undefined ? 0.5 : fy), w, h);
   }
+  /* the churchyard, with the two halves of the real gate laid over the same spot */
+  function gates(open, push) {
+    var img = clips.plate[0], leaf = closest('g', Math.round(open * (counts.g - 1)));
+    if (!img || !leaf) return false;
+    var s = Math.max(W / img.width, H / img.height) * (1 + push * push * 1.7), w = img.width * s, h = img.height * s;
+    var x = clamp(W / 2 - w * 0.505, W - w, 0), y = clamp(H * (0.69 - 0.17 * push) - h * 0.69, H - h, 0);
+    pen.globalAlpha = 1;
+    pen.drawImage(img, x, y, w, h);
+    pen.drawImage(leaf, x + w * 480 / 2200, y + h * 1900 / 3300, w * 1260 / 2200, h * 780 / 3300);
+    return true;
+  }
   function clip(k, t, alpha) {
     var f = clamp(t, 0, 1) * (counts[k] - 1), i = Math.floor(f), a = closest(k, i), b = clips[k][i + 1];
     paint(a, alpha);
@@ -57,25 +66,15 @@
   function fill(color, alpha) { if (alpha > 0) { pen.globalAlpha = alpha; pen.fillStyle = color; pen.fillRect(0, 0, W, H); } }
 
   function draw(y) {
-    var p = clamp(y / walkEnd, 0, 1);
-    pen.globalAlpha = 1; pen.fillStyle = '#050304'; pen.fillRect(0, 0, W, H);
-    if (p < 0.4) {
-      var push = part(p, 0, 0.4);
-      paint(clips.gates[0], 1, 1 + push * push * 0.9, 0.522, wide ? 0.42 + push * 0.36 : 0.62 * push + 0.5 * (1 - push));
-    }
-    if (p > 0.24 && p < 0.76) clip('s', part(p, 0.24, 0.76), ease(part(p, 0.24, 0.4)));
-    if (p > 0.6) {
-      fill('#050304', ease(part(p, 0.62, 0.74)));
-      var aisle = p < 1 ? part(p, 0.7, 1) * 0.16 : 0.16 + 0.84 * part(y, walkEnd, altarFrom);
-      clip('a', aisle, ease(part(p, 0.72, 0.86)));
-    }
+    var p = clamp(y / walkEnd, 0, 1), after = y - walkEnd;
+    if (p < 0.72) { if (!gates(part(p, 0.04, 0.48), part(p, 0.26, 0.72))) return pen.clearRect(0, 0, W, H); }
+    else { pen.globalAlpha = 1; pen.fillStyle = '#050304'; pen.fillRect(0, 0, W, H); }
+    var turn = ease(part(after, 0, H * 0.9 / ratio));
+    if (p > 0.5 && turn < 1) paint(clips.nave[0], ease(part(p, 0.5, 0.7)), 1.22 - 0.22 * ease(part(p, 0.5, 0.86)) + 0.12 * part(p, 0.86, 1) + 0.1 * turn, 0.5, 0.5);
+    if (turn) clip('a', part(y, walkEnd, altarFrom), turn);
     var f = ease(part(y, altarFrom, altarTo));
     if (f) clip('z', part(y, altarFrom, last), f);
-
-    var out = part(p, 0.07, 0.2);
-    names.style.opacity = 1 - out;
-    when.style.opacity = 1 - part(p, 0.03, 0.12);
-    line.style.opacity = Math.min(part(p, 0.42, 0.5), 1 - part(p, 0.6, 0.68));
+    cue.style.opacity = 1 - part(p, 0.02, 0.1);
   }
 
   /* the picture eases toward the finger instead of snapping to it */
@@ -92,7 +91,7 @@
   function measure() {
     var r = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * r), h = Math.round(canvas.clientHeight * r);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    W = w; H = h;
+    W = w; H = h; ratio = r;
     var vh = canvas.clientHeight;
     walkEnd = Math.max(1, walk.offsetHeight - vh);
     altarFrom = pageTop(registry) - vh;
