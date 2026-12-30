@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&amp;text=0123456789&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="../assets/css/dracula.css?v=8">
-  <link rel="stylesheet" href="../assets/css/dracula2.css?v=3">
+  <link rel="stylesheet" href="../assets/css/dracula2.css?v=4">
 </head>
 <body class="theme-dracula theme-walk">
   <div class="film" aria-hidden="true"><canvas id="film"></canvas></div>
@@ -23,9 +23,9 @@
   <nav class="nav" aria-label="Sections">
     <div class="nav__bar">
       <a class="nav__date" href="#top">June 9, 2027</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__word">Menu</span><span class="nav__coffin" aria-hidden="true"><span class="nav__lines"></span></span></button>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__word">Menu</span><svg class="nav__casket" viewBox="0 0 24 44" width="24" height="44" aria-hidden="true"><path d="M7.5 1h9L23 12 18 43H6L1 12z"/><path class="nav__bars" d="M7 15.5h10M7 20.5h10"/><path class="nav__x" d="M7.5 13.5l9 9M16.5 13.5l-9 9"/></svg></button>
     </div>
-    <div class="crypt" aria-hidden="true"><img class="crypt__box" src="../assets/img/dracula/coffin-open.webp?v=1" alt="" width="720" height="1440"></div>
+    <div class="crypt" aria-hidden="true"><div class="casket"><div class="casket__silk"></div><svg viewBox="0 0 360 720"><path d="M97 1h166l96 179-82 539H83L1 180z"/><path d="M103 11h154l91 171-79.5 527h-177L12 182z"/></svg></div></div>
     <ul id="menu">
       <li><a href="#us">Us</a></li>
       <li><a href="#schedule">Schedule</a></li>
@@ -35,7 +35,6 @@
       <li><a href="#registry">Registry</a></li>
       <li><a href="#rsvp" class="nav__rsvp">RSVP</a></li>
     </ul>
-    <div class="crypt__front" id="menu-lid" aria-hidden="true"><img class="crypt__lid" src="../assets/img/dracula/coffin-lid.webp?v=1" alt="" width="720" height="1440"></div>
   </nav>
 
   <header class="walk" id="top">
@@ -366,6 +365,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="../assets/js/site-live.js?v=1"></script>
-  <script src="../assets/js/dracula2.js?v=1"></script>
+  <script src="../assets/js/dracula2.js?v=2"></script>
 </body>
 </html>

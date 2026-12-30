@@ -110,29 +110,4 @@
     if (window.ResizeObserver) new ResizeObserver(settle).observe(document.getElementById('main'));
   }
 
-  function bats(host, count, delay) {
-    for (var i = 0; i < count; i++) {
-      var b = document.createElement('i');
-      b.className = 'bat';
-      var side = i % 2 ? 1 : -1;
-      b.style.setProperty('--x', side * (8 + Math.random() * 48) + 'vw');
-      b.style.setProperty('--y', -(15 + Math.random() * 50) + 'vh');
-      b.style.setProperty('--w1', 34 + Math.random() * 70 + 'px');
-      b.style.animationDelay = delay + i * 0.07 + 's';
-      b.appendChild(document.createElement('b'));
-      b.addEventListener('animationend', function (e) { if (e.target === this) this.remove(); });
-      host.appendChild(b);
-    }
-  }
-
-  /* The coffin menu: site-live.js opens it, this lets the bats out */
-  var nav = $('.nav');
-  nav.querySelector('.nav__toggle').addEventListener('click', function () {
-    nav.querySelectorAll('.bat').forEach(function (b) { b.remove(); });
-    if (nav.classList.contains('is-open') && !calm) bats(nav, 14, 0.5);
-  });
-  nav.querySelector('ul').addEventListener('click', function (e) {
-    if (e.target.closest('a')) nav.querySelectorAll('.bat').forEach(function (b) { b.remove(); });
-  });
-
 })();

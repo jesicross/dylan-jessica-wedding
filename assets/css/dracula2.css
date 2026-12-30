@@ -135,3 +135,29 @@
   .theme-walk .rsvp .inner { padding: 0 0 1.5rem; }
   .theme-walk .footer { padding-top: 2.5rem; }
 }
+
+/* ---------- The menu: a fine-line casket, opened on real red silk ---------- */
+.nav__casket { display: block; width: 1.4rem; height: auto; overflow: visible; fill: none; stroke: var(--gilt); stroke-width: 1.2; stroke-linejoin: miter; }
+.nav__casket path { transition: opacity 0.3s ease; }
+.nav__x, .is-open .nav__bars { opacity: 0; }
+.is-open .nav__x { opacity: 1; }
+@media (max-width: 55.99rem) {
+  .theme-walk .crypt { background: var(--night); }
+  .casket { position: relative; height: var(--box); aspect-ratio: 1 / 2; }
+  .casket__silk { position: absolute; inset: 0; clip-path: polygon(27% 0, 73% 0, 100% 25%, 77% 100%, 23% 100%, 0 25%); overflow: hidden; }
+  .casket__silk::before { content: ""; position: absolute; inset: -4%; background: url(../img/dracula/film/p-s12.webp?v=2) 50% 50% / cover no-repeat; filter: brightness(1.45); }
+  .casket__silk::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 45%, rgba(5,3,4,0.12), rgba(5,3,4,0.72)); }
+  .casket svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--gilt); }
+  .casket svg path { stroke-width: 1.2; }
+  .casket svg path + path { stroke-width: 0.6; opacity: 0.6; }
+  .js .theme-walk .nav li a { color: var(--bone); text-shadow: 0 0 0.3rem var(--night), 0 0 1rem var(--night), 0 0 1.6rem var(--night); }
+  .js .theme-walk .nav .nav__rsvp { color: var(--gilt); }
+  .is-open .casket__silk { animation: unveil 0.9s cubic-bezier(0.6, 0, 0.2, 1) both; }
+  .is-open .casket__silk::before { animation: breathe 14s ease-in-out infinite alternate; }
+  .is-open .casket svg { animation: glow 0.5s ease both; }
+  .js .theme-walk .nav.is-open li { animation: glow 0.6s ease 0.45s both; }
+}
+@keyframes unveil { from { clip-path: polygon(50% 0, 50% 0, 50% 25%, 50% 100%, 50% 100%, 50% 25%); } }
+@keyframes breathe { to { transform: scale(1.14) translateY(-3%); } }
+@keyframes glow { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .casket__silk, .casket__silk::before, .casket svg, .theme-walk .nav li { animation: none !important; } }
