@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&amp;family=Manufacturing+Consent&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&amp;text=0123456789&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="../assets/css/dracula.css?v=2">
+  <link rel="stylesheet" href="../assets/css/dracula.css?v=6">
 </head>
 <body class="theme-dracula">
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="The front gate">
@@ -47,11 +47,6 @@
       <p class="hero__what">are getting married in a cave.</p>
       <p class="hero__when">Wednesday, June 9, 2027<br>Luray Caverns, Virginia</p>
       <p class="hero__line">We're so excited to celebrate our big day with you. Let's get weird.</p>
-      <div class="btn-row">
-        <a class="btn" href="#rsvp">RSVP</a>
-        <a class="btn btn--ghost" href="#stay">Book your stay</a>
-        <button class="btn btn--ghost" type="button" id="song-toggle" aria-pressed="false" hidden><span class="song-label">Play our song</span></button>
-      </div>
       <audio id="song" src="../assets/music/our-song.mp3" preload="none" loop></audio>
     </div>
   </header>
@@ -59,8 +54,9 @@
   <nav class="nav" aria-label="Sections">
     <div class="nav__bar">
       <a class="nav__date" href="#top">June 9, 2027</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__word">Menu</span><span class="nav__lines" aria-hidden="true"></span></button>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__word">Menu</span><span class="nav__coffin" aria-hidden="true"><span class="nav__lines"></span></span></button>
     </div>
+    <div class="crypt" aria-hidden="true"><img class="crypt__box" src="../assets/img/dracula/coffin-open.webp?v=1" alt="" width="720" height="1440"></div>
     <ul id="menu">
       <li><a href="#us">Us</a></li>
       <li><a href="#schedule">Schedule</a></li>
@@ -70,28 +66,38 @@
       <li><a href="#registry">Registry</a></li>
       <li><a href="#rsvp" class="nav__rsvp">RSVP</a></li>
     </ul>
+    <div class="crypt__front" id="menu-lid" aria-hidden="true"><img class="crypt__lid" src="../assets/img/dracula/coffin-lid.webp?v=1" alt="" width="720" height="1440"></div>
   </nav>
 
   <main id="main">
-    <section class="countdown" data-date="2027-06-09T17:15:00-04:00" aria-label="Countdown to the ceremony">
-      <div class="clock">
-        <p><span data-unit="days">000</span><small>days</small></p>
-        <p><span data-unit="hours">00</span><small>hours</small></p>
-        <p><span data-unit="minutes">00</span><small>minutes</small></p>
-        <p><span data-unit="seconds">00</span><small>seconds</small></p>
-      </div>
-      <p class="countdown__label">until we belong to the night, and each other</p>
-    </section>
-
     <section class="us" id="us" aria-labelledby="us-title">
       <div class="wrap">
+        <h2 id="us-title">A love that never dies</h2>
+        <p class="us__quote">I have crossed oceans of time to find you.</p>
         <div class="us__top">
-          <figure class="window"><span class="window__glass"><img src="../assets/img/photos/city-night.webp" alt="Jessica and Dylan dressed in black for a night out" loading="lazy" width="1280" height="1600"></span><img class="window__roses" src="../assets/img/dracula/roses.webp?v=1" alt="" loading="lazy" width="1500" height="562"></figure>
-          <div class="us__story">
-            <h2 id="us-title">A love that never dies</h2>
-            <p class="us__quote">I have crossed oceans of time to find you.</p>
-            <p class="tbd">Our story is still being written by candlelight. Check back soon for how we met, the proposal, and why on earth we picked a cave.</p>
+          <div class="intro">
+            <img class="intro__stamp" src="../assets/img/photos/stamp.webp?v=1" alt="A burgundy postage stamp of Jessica and Dylan by the water, signed with a big script D and J" width="1200" height="960">
+            <p class="intro__first">Beneath the earth, among ancient stone and shadow, we say “I do.”</p>
+            <p>We invite our closest souls to descend with us into the caverns for an intimate night of vows, candlelight, and celebration. Within these pages, you’ll find everything you need to prepare for our underground gathering, from the ceremony schedule and attire notes to travel details and your RSVP. Thank you for being part of our story; we cannot wait to share this unforgettable night with you.</p>
+            <img class="intro__seal" src="../assets/img/dracula/seal.svg?v=1" alt="" width="200" height="200">
           </div>
+          <div class="enter">
+            <div class="btn-row">
+              <a class="btn" href="#rsvp">RSVP</a>
+              <a class="btn btn--ghost" href="#stay">Book your stay</a>
+              <button class="btn btn--ghost" type="button" id="song-toggle" aria-pressed="false" hidden><span class="song-label">Play our song</span></button>
+            </div>
+            <div class="countdown" role="group" data-date="2027-06-09T17:15:00-04:00" aria-label="Countdown to the ceremony">
+              <div class="clock">
+                <p><span data-unit="days">000</span><small>days</small></p>
+                <p><span data-unit="hours">00</span><small>hours</small></p>
+                <p><span data-unit="minutes">00</span><small>minutes</small></p>
+                <p><span data-unit="seconds">00</span><small>seconds</small></p>
+              </div>
+              <p class="countdown__label">until we belong to the night, and each other</p>
+            </div>
+          </div>
+          <figure class="window"><span class="window__glass"><img src="../assets/img/photos/city-night.webp" alt="Jessica and Dylan dressed in black for a night out" loading="lazy" width="1280" height="1600"></span><img class="window__roses" src="../assets/img/dracula/roses.webp?v=1" alt="" loading="lazy" width="1500" height="562"></figure>
         </div>
         <div class="gallery">
           <figure class="painting"><img src="../assets/img/photos/proposal-kiss.webp" alt="Jessica kissing Dylan right after he proposed" loading="lazy" width="1179" height="1571"><figcaption>She said yes</figcaption></figure>
@@ -374,6 +380,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="../assets/js/site-live.js?v=1"></script>
-  <script src="../assets/js/dracula.js?v=2"></script>
+  <script src="../assets/js/dracula.js?v=3"></script>
 </body>
 </html>

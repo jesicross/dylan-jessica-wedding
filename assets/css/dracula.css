@@ -85,6 +85,9 @@ button { font: inherit; color: inherit; }
 .bat { position: absolute; z-index: 2; left: 50%; top: 52%; width: var(--w1); margin-left: calc(var(--w1) / -2); pointer-events: none; opacity: 0; animation: fly 2.8s cubic-bezier(0.2, 0.5, 0.4, 1) both; }
 .bat b { display: block; aspect-ratio: 250 / 90; background: url(../img/dracula/bat.svg?v=1) center / contain no-repeat; animation: flap 0.24s ease-in-out infinite alternate; }
 @keyframes fly { 0% { opacity: 0; transform: scale(0.15); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.6); } }
+@keyframes rise { from { opacity: 0; transform: translateY(2.5rem) scale(0.72); } }
+@keyframes creak { 0% { transform: rotateY(0); opacity: 1; } 75% { opacity: 1; } 100% { transform: rotateY(-118deg); opacity: 0; } }
+@keyframes appear { from { opacity: 0; transform: translateY(0.5rem); } }
 @keyframes flap { to { transform: scaleX(0.55) translateY(12%); } }
 @media (max-width: 40rem) and (max-height: 38rem) { .at-gate .gate { --w: 36svh; } .gate__date { font-size: 1.2rem; } }
 @media (max-width: 40rem) { .gate__names small { display: block; line-height: 0.75; } }
@@ -103,8 +106,8 @@ button { font: inherit; color: inherit; }
 .hero__what { font: 400 clamp(1.8rem, 1.5rem + 1.2vw, 2.5rem) / 1.1 var(--font-title); }
 .hero__when { font-size: var(--step-1); line-height: 1.35; }
 .hero__line { max-width: 26rem; margin: 0 auto var(--space-m); }
-.hero .btn-row { justify-content: center; }
-.hero .btn { text-shadow: none; } .hero .btn--ghost:not(:hover) { background: rgba(8,8,12,0.6); }
+.enter .btn-row { justify-content: center; }
+.enter .btn--ghost:not(:hover) { background: rgba(8,8,12,0.6); }
 @media (min-width: 56rem) {
   .hero { min-height: calc(100svh - var(--nav-h)); }
   .hero__names { font-size: min(10.5vw, 17svh, 9rem); }
@@ -117,7 +120,7 @@ button { font: inherit; color: inherit; }
 .nav li { flex: none; }
 .nav a { font: 400 1.6rem / 1 var(--font-title); text-decoration: none; padding: 0.4rem 0; }
 .nav a:hover, .nav .nav__rsvp { color: var(--gilt); }
-.nav__bar { display: none; }
+.nav__bar, .crypt, .crypt__front { display: none; }
 @media (min-width: 56rem) { .nav ul { justify-content: center; } }
 @media (max-width: 55.99rem) {
   body { display: flex; flex-direction: column; }
@@ -125,20 +128,40 @@ button { font: inherit; color: inherit; }
   .nav { order: -1; border-top: 0; }
   .js .nav__bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); padding: 0 var(--space-m); }
   .nav__toggle { display: flex; align-items: center; gap: 0.7rem; min-height: 2.9rem; margin-right: -0.5rem; padding: 0 0.5rem; background: none; border: 0; cursor: pointer; font: 400 1.6rem / 1 var(--font-title); }
-  .nav__lines, .nav__lines::before, .nav__lines::after { display: block; width: 1.75rem; height: 3px; background: currentColor; transition: transform 0.2s ease; }
-  .nav__lines { position: relative; }
+  /* the button: a small coffin with the menu lines on its lid */
+  .nav__coffin { position: relative; display: grid; place-items: center; width: 1.85rem; height: 2.95rem; background: var(--gilt); transition: transform 0.3s ease; }
+  .nav__coffin, .nav__coffin::before { clip-path: polygon(27% 0, 73% 0, 100% 25%, 77% 100%, 23% 100%, 0 25%); }
+  .nav__coffin::before { content: ""; position: absolute; inset: 2px 2.5px; background: linear-gradient(90deg, #35130c, #5c2415 45%, #35130c); transition: background-color 0.3s; }
+  .nav__lines, .nav__lines::before, .nav__lines::after { display: block; width: 0.95rem; height: 2px; background: var(--bone); transition: transform 0.25s ease; }
+  .nav__lines { position: relative; top: -0.2rem; }
   .nav__lines::before, .nav__lines::after { content: ""; position: absolute; left: 0; }
-  .nav__lines::before { top: -8px; } .nav__lines::after { top: 8px; }
+  .nav__lines::before { top: -6px; } .nav__lines::after { top: 6px; }
+  .is-open .nav__coffin { transform: rotate(-9deg); }
+  .is-open .nav__coffin::before { background: #8d0c1c; }
   .is-open .nav__lines { background: transparent; }
-  .is-open .nav__lines::before { top: 0; background: var(--bone); transform: rotate(45deg); }
-  .is-open .nav__lines::after { top: 0; background: var(--bone); transform: rotate(-45deg); }
-  .js .nav ul { position: fixed; inset: 0; z-index: 1; max-width: none; height: auto; flex-direction: column; justify-content: safe center; gap: min(0.8rem, 1.5vh); padding: var(--nav-h) var(--space-m) var(--space-m); overflow: hidden auto; text-align: center; visibility: hidden; opacity: 0; transition: opacity 0.25s ease, visibility 0.25s; background: linear-gradient(rgba(8,8,12,0.5), rgba(8,8,12,0.75)), var(--night) url(../img/luray/curtains.webp) 62% 50% / cover no-repeat; }
-  .js .nav.is-open ul { visibility: visible; opacity: 1; }
-  .js .nav li a { display: block; padding: 0.2rem 0.6rem; font-size: min(3.3rem, 8vh); text-shadow: 0 2px 0 var(--night), 0 0 18px var(--night); }
+  .is-open .nav__lines::before { top: 0; transform: rotate(45deg); }
+  .is-open .nav__lines::after { top: 0; transform: rotate(-45deg); }
+
+  /* the menu: the coffin opens over the whole screen */
+  .nav { --box: min(100svh - var(--nav-h) - 1.6rem, 188vw, 52rem); }
+  .js .nav ul, .crypt, .crypt__front { position: fixed; left: 0; right: 0; top: var(--nav-h); bottom: 0; display: grid; place-content: center; visibility: hidden; opacity: 0; transition: opacity 0.18s ease, visibility 0.18s; }
+  .crypt { top: 0; padding-top: var(--nav-h); background: radial-gradient(ellipse at 50% 55%, rgba(8,8,12,0.5), rgba(8,8,12,0.93) 75%), var(--night) url(../img/dracula/castle-road.webp?v=1) 50% 60% / cover no-repeat; }
+  .crypt__box, .crypt__lid { width: auto; height: var(--box); max-width: none; }
+  .crypt__box { filter: drop-shadow(0 1.2rem 1.6rem #000); }
+  .crypt__front { perspective: 1400px; pointer-events: none; z-index: 3; }
+  .crypt__lid { transform-origin: 0 50%; }
+  .js .nav ul { z-index: 1; max-width: none; height: auto; padding: 0; gap: 0; grid-auto-rows: calc(var(--box) * 0.103); overflow: visible; text-align: center; }
+  .js .nav.is-open ul, .is-open .crypt, .is-open .crypt__front { visibility: visible; opacity: 1; }
+  .js .nav li a { display: grid; place-items: center; height: 100%; padding: 0 0.6rem; font-size: calc(var(--box) * 0.066); color: #fbeed3; text-shadow: 0 2px 3px #1b0206, 0 0 14px #1b0206, 0 0 22px #1b0206; }
+  .js .nav .nav__rsvp { color: #f0c678; }
+  .is-open .crypt__box { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+  .is-open .crypt__lid { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both, creak 1s cubic-bezier(0.5, 0, 0.3, 1) 0.4s forwards; }
+  .js .nav.is-open li { animation: appear 0.35s ease 0.8s both; }
+  .nav .bat { z-index: 4; position: fixed; top: 50%; filter: drop-shadow(0 0 1px rgba(160,180,205,0.75)); }
 }
 
 /* ---------- Countdown ---------- */
-.countdown { padding: var(--space-l) var(--space-m); text-align: center; background: rgba(8,8,12,0.7); }
+.countdown { margin-top: var(--space-l); text-align: center; }
 .clock { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 44rem; margin: 0 auto var(--space-s); }
 .clock p { margin: 0; }
 .clock span { display: block; font: 400 clamp(2.9rem, 1.6rem + 5.4vw, 5.4rem) / 1 var(--font-title); color: var(--gilt); font-variant-numeric: tabular-nums; }
@@ -148,7 +171,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Us: a window, the portraits, and the mirror ---------- */
 .us { padding: var(--space-xl) 0; background: rgba(8,8,12,0.7); }
 .us__top { display: grid; gap: var(--space-l); align-items: center; }
-@media (min-width: 54rem) { .us__top { grid-template-columns: 0.85fr 1.15fr; gap: 4.5rem; } }
+@media (min-width: 54rem) { .us__top { grid-template-columns: 1.25fr 0.75fr; gap: 4rem 4.5rem; } .us__top .enter { grid-area: 2 / 1 / auto / span 2; } }
 .window { position: relative; width: min(100%, 26rem); margin: 0 auto; padding-bottom: 2.5rem; }
 .window__glass { position: relative; display: block; aspect-ratio: 5 / 7; background: linear-gradient(100deg, #6d4a1c, #ecca86 28%, #8a6026 52%, #d9b066 76%, #5f3f16); -webkit-mask: url(../img/dracula/window.svg?v=1) 0 0 / 100% 100% no-repeat; mask: url(../img/dracula/window.svg?v=1) 0 0 / 100% 100% no-repeat; }
 .window__glass img { position: absolute; left: 2.4%; top: 2.4%; width: 95.2%; height: 95.9%; max-width: none; object-fit: cover; object-position: 45% 50%; -webkit-mask: url(../img/dracula/window.svg?v=1) 0 0 / 100% 100% no-repeat; mask: url(../img/dracula/window.svg?v=1) 0 0 / 100% 100% no-repeat; }
@@ -163,10 +186,21 @@ button { font: inherit; color: inherit; }
 .window__roses, .registry__roses { -webkit-mask: linear-gradient(#000 72%, transparent 97%); mask: linear-gradient(#000 72%, transparent 97%); }
 .us__mirror { text-align: center; }
 .mirror__note { font-style: italic; margin: var(--space-s) 0 0; min-height: 3em; text-wrap: balance; }
-.us__story { background: rgba(31,8,14,0.9); padding: clamp(1.6rem, 1rem + 3vw, 3.2rem); border: 2px solid var(--gilt); outline: 2px solid var(--gilt); outline-offset: -12px; }
-.us__story h2 { font-size: clamp(2.8rem, 2rem + 3vw, 4.6rem); }
-.us__quote { font-style: italic; font-size: var(--step-2); line-height: 1.2; color: var(--gilt); text-wrap: balance; }
-.us__story > :last-child { margin: 0; }
+.us h2, .us__quote { text-align: center; }
+.us h2 { margin-bottom: var(--space-s); }
+.us__quote { font-style: italic; font-size: var(--step-2); line-height: 1.2; color: var(--gilt); text-wrap: balance; margin: 0 0 var(--space-l); }
+/* the letter, with their photo as the stamp */
+.intro { position: relative; width: 100%; max-width: 40rem; margin: 0 auto; padding: 0.6rem 0.4rem 3.4rem; text-align: center; color: #4f1013; border: 1.5rem solid transparent; border-image: url(../img/dracula/burnt.webp?v=1) 100 fill / 3.2rem / 0.55rem stretch; filter: drop-shadow(0 0 1.1rem rgba(255,106,24,0.42)); }
+.intro__stamp { display: block; width: calc(100% + 2.4rem); max-width: 27rem; height: auto; margin: 0 -1.2rem var(--space-s); }
+.intro__seal { position: absolute; left: 50%; bottom: -1.5rem; width: 6.6rem; height: auto; transform: translate(-50%, 46%) rotate(-7deg); filter: drop-shadow(0 6px 6px rgba(30,4,8,0.55)); }
+@media (min-width: 34rem) { .intro { padding: 1.4rem 2.2rem 4rem; } .intro__stamp { width: 100%; margin: 0 auto var(--space-m); } }
+.intro + .enter { margin-top: 2.4rem; }
+.enter .btn { box-shadow: 0 0 1.6rem rgba(8,8,12,0.8); }
+@media (max-width: 33.99rem) { .enter .btn-row { display: grid; grid-template-columns: 1fr 1.55fr; gap: 0.7rem; } .enter .btn { min-height: 3.9rem; padding-inline: 0.4rem; font-size: 1.6rem; } .enter #song-toggle { grid-column: 1 / -1; } }
+@media (max-width: 21.99rem) { .enter .btn { font-size: 1.4rem; } }
+.hero__pre { text-wrap: balance; }
+.intro p { margin: 0; text-wrap: pretty; }
+.intro .intro__first { margin-bottom: var(--space-m); font-size: var(--step-2); line-height: 1.25; text-wrap: balance; }
 .gallery { display: grid; gap: var(--space-l); margin-top: var(--space-xl); align-items: start; }
 @media (min-width: 40rem) { .gallery { grid-template-columns: 1fr 1fr; gap: 3rem 2.4rem; } }
 @media (min-width: 64rem) { .gallery { grid-template-columns: repeat(4, 1fr); gap: 2.4rem; } }
@@ -277,6 +311,7 @@ button { font: inherit; color: inherit; }
 .credit { max-width: 46rem; margin: var(--space-l) auto 0 !important; font-size: 1rem; color: #cbb38a; }
 
 @media (prefers-reduced-motion: reduce) {
+  .crypt__front { display: none !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
