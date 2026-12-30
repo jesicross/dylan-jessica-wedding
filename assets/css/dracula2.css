@@ -111,3 +111,16 @@
 
 /* the date stays readable where the fence crosses it on wide screens */
 .walk__stage::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: linear-gradient(rgba(5,3,4,0), rgba(5,3,4,0.82)); }
+
+/* Phones: headings sit right on top of their section, no empty screens in between */
+@media (max-width: 55.99rem) {
+  .stop { min-height: 0; padding: 4.5rem 1.25rem 1.75rem; }
+  .us .stop { min-height: 62vh; min-height: 62svh; }
+  .theme-walk section > .wrap { padding-block: 0 2rem; }
+  .theme-walk :is(.schedule, .locations, .stay, .travel) > .wrap::before { inset: -14rem -50vw -6rem; background: linear-gradient(rgba(5,3,4,0), rgba(5,3,4,0.84) 11rem calc(100% - 7rem), rgba(5,3,4,0)); }
+  .theme-walk .stop { position: relative; z-index: 1; }
+  .theme-walk .sign { margin-top: 3rem; }
+  .theme-walk .registry { min-height: 0; padding: 5rem 0 2rem; }
+  .theme-walk .rsvp { padding-top: 26vh; scroll-margin-top: -18vh; }
+  .theme-walk .footer { padding-top: 5rem; }
+}
