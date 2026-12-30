@@ -1,4 +1,4 @@
-/* Design 6: Dracula. Iron gates in the fog, then a candlelit cathedral.
+/* Design 6: Dracula. A real iron gate, then a candlelit cathedral.
    Titles: Manufacturing Consent. Reading text: IM Fell DW Pica, cut from 17th century book type. */
 :root {
   --velvet: #4a0913;
@@ -52,23 +52,21 @@ button { font: inherit; color: inherit; }
 /* ---------- The gate: a full screen before the site ---------- */
 .gate { display: none; }
 .at-gate { overflow: hidden; }
-.at-gate .gate { position: fixed; inset: 0; z-index: 3000; display: block; overflow: hidden; background: var(--night); animation: none; --w: min(68vw, 42svh); }
-.gate__scene { position: absolute; inset: 0; transform-origin: 50% 72%; }
-.gate__road { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 52%; }
-.gate__scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(6,8,14,0.55), rgba(6,8,14,0) 45%), radial-gradient(ellipse 90% 80% at 50% 55%, rgba(6,8,14,0) 45%, rgba(6,8,14,0.75)); pointer-events: none; }
-.gate__iron { position: absolute; left: 50%; bottom: 0; width: var(--w); aspect-ratio: 600 / 840; transform: translateX(-50%); perspective: calc(var(--w) * 4); }
-.gate__iron img { position: absolute; bottom: 0; max-width: none; }
-.gate__leaf { width: 50%; transition: transform 3s cubic-bezier(0.45, 0.02, 0.25, 1); }
-.gate__leaf--l { left: 0; transform-origin: 1.5% 50%; }
-.gate__leaf--r { right: 0; transform-origin: 98.5% 50%; }
-.gate__iron .gate__arch { left: 0; width: 100%; bottom: 67.5%; }
-.gate__pillar { width: 137.67%; }
-.gate__pillar--l { right: 98%; } .gate__pillar--r { left: 98%; }
-.gate__iron .gate__roses { width: 78%; bottom: -5%; filter: brightness(0.72); }
-.gate__roses--l { right: 84%; } .gate__roses--r { left: 84%; transform: scaleX(-1); }
-.fog { position: absolute; inset: 38% -40% -12%; pointer-events: none; opacity: 0.55; background: radial-gradient(ellipse 34% 40% at 22% 62%, rgba(176,196,214,0.55), transparent 70%), radial-gradient(ellipse 40% 34% at 58% 74%, rgba(176,196,214,0.5), transparent 70%), radial-gradient(ellipse 30% 42% at 88% 58%, rgba(176,196,214,0.45), transparent 70%); animation: drift 26s ease-in-out infinite alternate; }
-.fog--2 { inset: 66% -40% -14%; opacity: 0.4; animation-duration: 19s; animation-direction: alternate-reverse; }
-@keyframes drift { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+.at-gate .gate { position: fixed; inset: 0; z-index: 3000; display: block; overflow: hidden; background: var(--night); animation: none; --w: min(52vw, 40svh); --top: max(33svh, 15.5rem); }
+/* the cathedral waits behind the bars, in the same place it sits on the page */
+.gate__scene { position: absolute; inset: 0; }
+.gate__scene::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; background: url(../img/dracula/cathedral.webp?v=1) 50% 100% / cover no-repeat; }
+.gate__scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(6,6,10,0.72), rgba(6,6,10,0.3) 30%, rgba(6,6,10,0) 50%), radial-gradient(ellipse 95% 80% at 50% 58%, rgba(6,6,10,0) 50%, rgba(6,6,10,0.7)); pointer-events: none; }
+@media (min-aspect-ratio: 1 / 1) { .gate__scene::before { background-image: url(../img/dracula/cathedral-wide.webp?v=1); background-size: max(105vw, 126vh) auto; } }
+/* real ironwork: one photographed half, mirrored */
+.gate__iron { position: absolute; left: 50%; top: var(--top); width: calc(var(--w) * 2); aspect-ratio: 1520 / 3563; transform: translateX(-50%); transform-origin: 50% 30svh; perspective: calc(var(--w) * 5); filter: drop-shadow(0 0 0.5rem rgba(4,4,8,0.75)); }
+.gate__leaf { position: absolute; top: 0; width: 50%; transition: transform 3s cubic-bezier(0.45, 0.02, 0.25, 1); }
+.gate__leaf img { display: block; width: 100%; height: auto; }
+.gate__leaf--l { left: 0; transform-origin: 0 50%; } .gate__leaf--l img { transform: scaleX(-1); }
+.gate__leaf--r { right: 0; transform-origin: 100% 50%; }
+.gate__fence { display: none; position: absolute; top: 0; height: 100%; width: 60vw; }
+.gate__fence--l { right: 100%; } .gate__fence--r { left: 100%; }
+@media (min-aspect-ratio: 3 / 4) { .gate__fence { display: block; background: url(../img/dracula/iron-fence.webp?v=1) 0 0 / calc(var(--w) * 2) auto repeat-x; } .gate__fence--l { background-position: 100% 0; } }
 .gate__words { position: absolute; z-index: 2; left: 0; right: 0; top: max(4.5svh, 1.4rem); padding: 0 1rem; text-align: center; text-shadow: 0 0 1.4rem #06080e, 0 0.1rem 0.2rem #06080e; }
 .gate__names { margin: 0 0 0.12em; font: 400 min(20vw, 10.5svh, 7rem) / 0.95 var(--font-title); color: var(--bone); }
 .gate__names small { font-size: 0.62em; color: var(--gilt); }
@@ -77,9 +75,9 @@ button { font: inherit; color: inherit; }
 .gate__open .btn { margin-bottom: max(5svh, 1.5rem); padding-inline: 2.6rem; font-size: 1.8rem; box-shadow: 0 0 2.4rem rgba(6,8,14,0.9); }
 .gate__open:hover .btn { background: var(--bone); border-color: var(--bone); }
 .gate__open:focus-visible { outline: 0; } .gate__open:focus-visible .btn { outline: 3px solid var(--bone); outline-offset: 5px; }
-.is-opening .gate__leaf--l { transform: rotateY(82deg); }
-.is-opening .gate__leaf--r { transform: rotateY(-82deg); }
-.is-opening .gate__scene { transform: scale(3); transition: transform 4s cubic-bezier(0.6, 0, 0.7, 0.6) 0.5s; }
+.is-opening .gate__leaf--l { transform: rotateY(80deg); }
+.is-opening .gate__leaf--r { transform: rotateY(-80deg); }
+.is-opening .gate__iron { transform: translateX(-50%) scale(2.6); transition: transform 4s cubic-bezier(0.6, 0, 0.7, 0.6) 0.5s; }
 .is-opening .gate__words, .is-opening .gate__open { opacity: 0; transition: opacity 0.7s ease; }
 .at-gate .gate.is-opening { opacity: 0; pointer-events: none; transition: opacity 1.5s ease 2.7s; }
 .bat { position: absolute; z-index: 2; left: 50%; top: 52%; width: var(--w1); margin-left: calc(var(--w1) / -2); pointer-events: none; opacity: 0; animation: fly 2.8s cubic-bezier(0.2, 0.5, 0.4, 1) both; }
@@ -89,7 +87,7 @@ button { font: inherit; color: inherit; }
 @keyframes creak { 0% { transform: rotateY(0); opacity: 1; } 75% { opacity: 1; } 100% { transform: rotateY(-118deg); opacity: 0; } }
 @keyframes appear { from { opacity: 0; transform: translateY(0.5rem); } }
 @keyframes flap { to { transform: scaleX(0.55) translateY(12%); } }
-@media (max-width: 40rem) and (max-height: 38rem) { .at-gate .gate { --w: 36svh; } .gate__date { font-size: 1.2rem; } }
+@media (max-width: 40rem) and (max-height: 38rem) { .at-gate .gate { --top: 14.5rem; } .gate__date { font-size: 1.2rem; } }
 @media (max-width: 40rem) { .gate__names small { display: block; line-height: 0.75; } }
 
 /* ---------- The cathedral: stays put behind the whole site ---------- */
@@ -145,7 +143,7 @@ button { font: inherit; color: inherit; }
   /* the menu: the coffin opens over the whole screen */
   .nav { --box: min(100svh - var(--nav-h) - 1.6rem, 188vw, 52rem); }
   .js .nav ul, .crypt, .crypt__front { position: fixed; left: 0; right: 0; top: var(--nav-h); bottom: 0; display: grid; place-content: center; visibility: hidden; opacity: 0; transition: opacity 0.18s ease, visibility 0.18s; }
-  .crypt { top: 0; padding-top: var(--nav-h); background: radial-gradient(ellipse at 50% 55%, rgba(8,8,12,0.5), rgba(8,8,12,0.93) 75%), var(--night) url(../img/dracula/castle-road.webp?v=1) 50% 60% / cover no-repeat; }
+  .crypt { top: 0; padding-top: var(--nav-h); background: radial-gradient(ellipse at 50% 55%, rgba(8,8,12,0.5), rgba(8,8,12,0.93) 75%), var(--night) url(../img/dracula/cathedral.webp?v=1) 50% 100% / cover no-repeat; }
   .crypt__box, .crypt__lid { width: auto; height: var(--box); max-width: none; }
   .crypt__box { filter: drop-shadow(0 1.2rem 1.6rem #000); }
   .crypt__front { perspective: 1400px; pointer-events: none; z-index: 3; }
@@ -169,21 +167,20 @@ button { font: inherit; color: inherit; }
 .countdown__label { font-style: italic; font-size: var(--step-1); margin: 0; text-wrap: balance; }
 
 /* ---------- Us: a window, the portraits, and the mirror ---------- */
-.us { padding: var(--space-xl) 0; background: rgba(8,8,12,0.7); }
+.us { overflow-x: clip; padding: var(--space-xl) 0; background: rgba(8,8,12,0.7); }
 .us__top { display: grid; gap: var(--space-l); align-items: center; }
 @media (min-width: 54rem) { .us__top { grid-template-columns: 1.25fr 0.75fr; gap: 4rem 4.5rem; } .us__top .enter { grid-area: 2 / 1 / auto / span 2; } }
 .window { position: relative; width: min(100%, 26rem); margin: 0 auto; padding-bottom: 2.5rem; }
 .window__glass { position: relative; display: block; aspect-ratio: 5 / 7; background: linear-gradient(100deg, #6d4a1c, #ecca86 28%, #8a6026 52%, #d9b066 76%, #5f3f16); -webkit-mask: url(../img/dracula/window.svg?v=1) 0 0 / 100% 100% no-repeat; mask: url(../img/dracula/window.svg?v=1) 0 0 / 100% 100% no-repeat; }
-.window__glass img { position: absolute; left: 2.4%; top: 2.4%; width: 95.2%; height: 95.9%; max-width: none; object-fit: cover; object-position: 45% 50%; -webkit-mask: url(../img/dracula/window.svg?v=1) 0 0 / 100% 100% no-repeat; mask: url(../img/dracula/window.svg?v=1) 0 0 / 100% 100% no-repeat; }
-.window__roses { position: absolute; left: -7%; bottom: 0; width: 114%; max-width: none; }
+.window__glass img { position: absolute; left: 2.4%; top: 2.4%; width: 95.2%; height: 95.9%; max-width: none; object-fit: cover; object-position: 85% 50%; -webkit-mask: url(../img/dracula/window.svg?v=1) 0 0 / 100% 100% no-repeat; mask: url(../img/dracula/window.svg?v=1) 0 0 / 100% 100% no-repeat; }
+.window__roses { position: absolute; left: -3%; bottom: 0; width: 106%; height: auto; max-width: none; filter: drop-shadow(0 0.6rem 0.7rem rgba(4,4,8,0.8)); }
 .mirror { position: relative; display: block; width: min(100%, 17rem); margin: 0 auto; padding: 0; aspect-ratio: 915 / 1460; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mirror__glass { position: absolute; left: 18%; top: 23.4%; width: 62.4%; height: 52%; border-radius: 50%; overflow: hidden; background: var(--night); }
 .mirror__glass img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.mirror__us { object-position: 50% 30%; transition: opacity 1.4s ease, filter 1.4s ease; }
+.mirror__us { object-position: 30% 0; filter: brightness(0.82) sepia(0.28) saturate(0.85); transition: opacity 1.4s ease, filter 1.4s ease; }
 .is-empty .mirror__us { opacity: 0; filter: blur(10px); }
 .mirror__glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,240,214,0.2) 12%, rgba(255,240,214,0) 34% 62%, rgba(255,240,214,0.1) 74%, rgba(255,240,214,0) 82%); }
 .mirror__frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 14px 16px rgba(0,0,0,0.7)); }
-.window__roses, .registry__roses { -webkit-mask: linear-gradient(#000 72%, transparent 97%); mask: linear-gradient(#000 72%, transparent 97%); }
 .us__mirror { text-align: center; }
 .mirror__note { font-style: italic; margin: var(--space-s) 0 0; min-height: 3em; text-wrap: balance; }
 .us h2, .us__quote { text-align: center; }
@@ -206,6 +203,7 @@ button { font: inherit; color: inherit; }
 @media (min-width: 64rem) { .gallery { grid-template-columns: repeat(4, 1fr); gap: 2.4rem; } }
 .painting { margin: 0; text-align: center; }
 .painting img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 14px solid #b9843a; border-color: #b98f47 #7d5620 #654315 #a27a37; outline: 3px solid #3d220a; box-shadow: 0 0 0 6px #b98f47, 0 0 0 9px #2a1808, 0 24px 30px -8px rgba(20,2,6,0.75); }
+.painting--right img { object-position: 78% 50%; }
 .painting figcaption { text-wrap: balance; margin-top: 1.6rem; font: 400 1.7rem / 1.1 var(--font-title); }
 
 /* ---------- Schedule: letters on the desk ---------- */

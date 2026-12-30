@@ -58,5 +58,5 @@ Brief: Jessica asked for "dark romance/gothic Dracula vibes".
 - Colors: fog blue, near black, wine, candle gold, bone, old letter paper. Titles: Manufacturing Consent. Reading text: IM Fell DW Pica, with EB Garamond numbers.
 - Reworked Dec 30 2026 from Jessica's reference photos: the site opens on a full-screen iron gate; tapping it swings the gates open into a cathedral that stays behind every section. A link with a # (like /dracula/#rsvp) skips the gate. The mirror loses its reflection when tapped.
 - Quotes are from the 1897 novel, except "oceans of time" (1992 film).
-- Pexels photos (free license), edited: 10817836 forest road (castle drawn in), 34153112 cathedral, 9951169 rose, 6059749 mirror. The gate is drawn.
+- Pexels photos (free license), edited: 29134783 iron gate (one half cut out, mirrored and darkened), 34153112 cathedral, 9951169 rose, 6059749 mirror. Nothing on the gate screen is drawn except the bats: Jess found the first, drawn gate "tacky like clip art".
 - Runs on `assets/js/site-live.js`, a copy of the live site's script. The RSVP form's `data-endpoint` is empty here on purpose, so preview replies never reach the real guest list.
