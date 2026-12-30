@@ -103,6 +103,11 @@
 .theme-walk .enter { position: relative; isolation: isolate; }
 .theme-walk .enter::before { content: ""; position: absolute; z-index: -1; inset: -2.5rem -50vw; background: linear-gradient(rgba(5,3,4,0), rgba(5,3,4,0.86) 4rem calc(100% - 4rem), rgba(5,3,4,0)); }
 
+/* Under each section title: a gold line ending in the spear points of the entrance gate */
+.theme-walk .stop h2 { width: 100%; }
+.theme-walk :is(.stop, .registry, .rsvp) h2::after { content: ""; display: block; width: min(17.5rem, 100%); aspect-ratio: 300 / 28; margin: 0.5rem auto -0.1rem; background: url(../img/dracula/divider.svg?v=1) 50% 50% / contain no-repeat; }
+@media (min-width: 56rem) { .theme-walk :is(.stop, .registry, .rsvp) h2::after { width: 25rem; margin-top: 0.9rem; } }
+
 /* The RSVP deadline always stays on one line, year included */
 .theme-walk .line { display: block; white-space: nowrap; }
 @media (min-width: 56rem) { .theme-walk .day br { display: none; } }

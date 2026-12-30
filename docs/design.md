@@ -72,6 +72,7 @@ Brief from Jess: "It should flow like you're walking with them on their journey 
 - Mash-up asked for by Jessica (Dec 30 2026): design 6's layout, cream and gold lettering, cathedral arches and opening gates, with design 7's red. Names are in Pinyon Script. The title stays put while the gates in the photo swing open behind it, then the cathedral appears.
 - One canvas behind the page: churchyard photo with its own gates opening (60 frames), red cathedral with candles, then church aisle footage, then candles at the RSVP. Red silk is only in the phone menu now. Frames are in `assets/img/dracula/film/` (`p-` for phones, `w-` for wide screens).
 - The cathedral candles are one real photo of burning tapers, darkened and run off the bottom edge. A bright mirrored brass candelabra was rejected as "clip art."
+- Section titles have a gold divider (`assets/img/dracula/divider.svg`), drawn for this site. Its spear points copy the tops of the entrance gate. Chosen from four options.
 - Loads `dracula.css` first, then `dracula2.css`. Script: `dracula2.js`. Changes to `dracula.css` affect both designs.
 - With reduced motion on, the red cathedral stays still behind the page.
 - Pexels (free license), regraded: photos 29822219 church and gates, 29678665 church tapers, plus the design 6 cathedral; videos 7677235 silk, 9349397 aisle, 1543735 candles. The RSVP form's `data-endpoint` is empty here too.
