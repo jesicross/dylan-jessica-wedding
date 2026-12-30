@@ -50,3 +50,12 @@ Brief: funky, hip western, "way more yeehaw", not old country, no pink. The firs
 - Body: Solway. Colors: rodeo red, gold, tangerine, turquoise, ivory, oxblood.
 - Hero: sunburst, longhorn in roses, lasso around the details, flame boots that kick on hover or tap, jacket fringe (`assets/js/western.js`) that swings with the pointer and scroll.
 - Sections: buckle photo, cowhide snapshots, boot-print schedule, snap-pocket stays, mirrorball hat registry, RSVP on red bandana paisley (`assets/img/western/bandana.svg`).
+
+## Design 6: Dracula (`/dracula/`, Dec 30 2026)
+
+Brief: Jessica asked for "dark romance/gothic Dracula vibes".
+
+- Colors: crimson velvet, wine, candle gold, bone, old letter paper. Titles: Manufacturing Consent. Reading text: IM Fell DW Pica, with EB Garamond numbers.
+- Castle doors open onto the couple (once by themselves, then by tap) and let bats out. The mirror loses its reflection when tapped.
+- Quotes are from the 1897 novel, except "oceans of time" (1992 film).
+- Runs on `assets/js/site-live.js`, a copy of the live site's script. The RSVP form's `data-endpoint` is empty here on purpose, so preview replies never reach the real guest list.

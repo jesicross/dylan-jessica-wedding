@@ -1,0 +1,258 @@
+/* Design 6: Dracula. Crimson velvet, candlelight, gilt and old letters.
+   Titles: Manufacturing Consent. Reading text: IM Fell DW Pica, cut from 17th century book type. */
+:root {
+  --velvet: #5b0a17;
+  --blood: #97101f;
+  --wine: #2c0710;
+  --night: #190509;
+  --gilt: #dcb364;
+  --bone: #f0e0c0;
+  --letter: #dfc694;
+  --ink: #2b0d0c;
+
+  --font-title: "Manufacturing Consent", "Old English Text MT", Georgia, serif;
+  --font-body: "EB Garamond", "IM Fell DW Pica", Georgia, serif; /* EB Garamond loads numbers only: the old type's 1 reads as a capital I */
+
+  --step-0: clamp(1.2rem, 1.16rem + 0.2vw, 1.3rem);
+  --step-1: 1.5rem;
+  --step-2: clamp(1.9rem, 1.7rem + 0.9vw, 2.4rem);
+  --step-3: clamp(3.1rem, 2.3rem + 3.6vw, 5.4rem);
+  --space-xs: 0.5rem; --space-s: 1rem; --space-m: 1.5rem; --space-l: 3rem;
+  --space-xl: clamp(4.5rem, 3.2rem + 5vw, 7.5rem);
+  --wrap: 70rem; --nav-h: 3.75rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 1rem); }
+body { margin: 0; background: var(--night); color: var(--bone); font: 400 var(--step-0) / 1.5 var(--font-body); -webkit-font-smoothing: antialiased; font-synthesis: none; font-variant-numeric: lining-nums; }
+[hidden] { display: none !important; }
+b, strong { font-weight: 400; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, h4, dt { margin: 0; font-family: var(--font-title); font-weight: 400; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: var(--step-3); margin-bottom: var(--space-s); }
+h3 { font-size: var(--step-2); }
+h4, dt { font-size: 1.75rem; }
+p { margin: 0 0 var(--space-s); text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 0.2em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gilt); outline-offset: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--gilt); color: var(--ink); padding: 0.5rem 1rem; z-index: 2000; }
+.skip:focus { left: 1rem; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--space-m); }
+.wrap--narrow { max-width: 46rem; }
+.lede { max-width: 44rem; }
+.quote { font-style: italic; font-size: var(--step-1); color: var(--gilt); max-width: 40rem; }
+.tbd { font-style: italic; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.3rem; padding: 0.4rem 1.6rem; background: var(--gilt); color: var(--ink); border: 2px solid var(--gilt); border-radius: 0; font: 400 1.5rem / 1.1 var(--font-title); text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.btn:hover { background: var(--bone); border-color: var(--bone); color: var(--ink); }
+.btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+
+/* ---------- Hero: the castle doors ---------- */
+.hero { position: relative; overflow: hidden; padding: clamp(2rem, 1rem + 3vw, 3.5rem) 0; background: radial-gradient(ellipse 75% 80% at 68% 55%, rgba(25,5,9,0) 20%, rgba(25,5,9,0.82)), var(--velvet) url(../img/dracula/damask.svg?v=1) center top / 126px 196px; }
+.hero__grid { display: grid; gap: var(--space-l); align-items: center; }
+.hero__text { position: relative; z-index: 2; }
+.hero__pre { font-style: italic; font-size: var(--step-1); color: var(--gilt); }
+.hero__names { font-size: min(24vw, 8.6rem); line-height: 0.9; margin-bottom: 0.2em; text-shadow: 0 0.04em 0 var(--night), 0 0 0.5em rgba(25,5,9,0.7); }
+.hero__names span { display: block; white-space: nowrap; }
+.hero__names small { font-size: 0.62em; color: var(--gilt); }
+.hero__what { font: 400 clamp(1.8rem, 1.5rem + 1.2vw, 2.5rem) / 1.1 var(--font-title); }
+.hero__when { font-size: var(--step-1); line-height: 1.35; }
+.hero__line { max-width: 26rem; margin-bottom: var(--space-m); }
+.portal { position: relative; display: block; width: min(80%, 25rem); aspect-ratio: 600 / 910; margin: 0 auto; padding: 0; background: none; border: 0; cursor: pointer; perspective: 1500px; -webkit-tap-highlight-color: transparent; }
+.portal > * { position: absolute; max-width: none; }
+.portal__frame { inset: 0; width: 100%; height: 100%; }
+.portal__in { inset: 0; overflow: hidden; background: var(--night); -webkit-mask: url(../img/dracula/arch.svg?v=1) 0 0 / 100% 100% no-repeat; mask: url(../img/dracula/arch.svg?v=1) 0 0 / 100% 100% no-repeat; }
+.portal__in img { position: absolute; left: 13%; top: 10%; width: 74%; height: 84%; max-width: none; object-fit: cover; object-position: 48% 50%; }
+.portal__in::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 46% 50% at 50% 52%, rgba(90,6,18,0) 55%, rgba(50,4,12,0.75)); }
+.leaf { top: 11.21%; width: 35%; height: 82.2%; transition: transform 2.4s cubic-bezier(0.3, 0.05, 0.2, 1), filter 2.4s ease; }
+.leaf--l { left: 15%; transform-origin: 0 50%; }
+.leaf--r { left: 50%; transform-origin: 100% 50%; }
+.is-open .leaf--l { transform: rotateY(-108deg); filter: brightness(0.6); }
+.is-open .leaf--r { transform: rotateY(108deg); filter: brightness(0.6); }
+html:not(.js) .leaf { display: none; }
+.portal__roses { left: -6.67%; top: 0; width: 113.33%; z-index: 3; pointer-events: none; }
+.flames { left: -6.67%; top: 0; width: 113.33%; aspect-ratio: 680 / 950; z-index: 4; pointer-events: none; }
+.flame { position: absolute; width: 3.2%; aspect-ratio: 1 / 2.3; margin: -6.4% 0 0 -1.6%; border-radius: 50% 50% 50% 50% / 72% 72% 28% 28%; background: radial-gradient(ellipse at 50% 78%, #fffbe6 0 22%, #ffd36b 48%, #f08a24 82%); box-shadow: 0 0 1.4rem 0.7rem rgba(255,176,72,0.42), 0 0 4rem 2rem rgba(255,140,50,0.2); transform-origin: 50% 100%; animation: flame 2.6s ease-in-out infinite alternate; }
+@keyframes flame { 0% { transform: scale(1) rotate(-2deg); } 35% { transform: scale(0.94, 1.08) rotate(1.5deg); } 70% { transform: scale(1.04, 0.95) rotate(-1deg); } 100% { transform: scale(0.97, 1.05) rotate(2deg); } }
+.bat { left: 50%; top: 45%; width: var(--w); margin-left: calc(var(--w) / -2); z-index: 5; pointer-events: none; opacity: 0; animation: fly 2.6s cubic-bezier(0.2, 0.5, 0.4, 1) both; }
+.bat b { display: block; aspect-ratio: 250 / 90; background: url(../img/dracula/bat.svg?v=1) center / contain no-repeat; animation: flap 0.24s ease-in-out infinite alternate; }
+@keyframes fly { 0% { opacity: 0; transform: scale(0.2); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.4); } }
+@keyframes flap { to { transform: scaleX(0.55) translateY(12%); } }
+@media (min-width: 56rem) {
+  .hero__grid { grid-template-columns: 1.1fr 0.9fr; gap: var(--space-m); }
+  .hero__names { font-size: min(11.5vw, 10rem); }
+  .portal { width: min(100%, 27rem, calc((100svh - 9rem) * 0.66)); min-width: 20rem; }
+}
+@media (max-width: 55.99rem) {
+  .hero { background: linear-gradient(rgba(25,5,9,0.62), rgba(25,5,9,0.3) 45%, rgba(25,5,9,0.05) 65%), var(--velvet) url(../img/dracula/damask.svg?v=1) center top / 108px 168px; }
+  .hero__text { text-align: center; }
+  .hero__text .btn-row { justify-content: center; }
+  .hero__line { margin-inline: auto; }
+}
+
+/* ---------- Menu ---------- */
+.nav { position: sticky; top: 0; z-index: 1000; background: var(--night); border-block: 2px solid var(--gilt); }
+.nav ul { list-style: none; margin: 0 auto; padding: 0 var(--space-m); max-width: var(--wrap); height: var(--nav-h); display: flex; align-items: center; gap: 2.2rem; overflow-x: auto; scrollbar-width: none; }
+.nav li { flex: none; }
+.nav a { font: 400 1.6rem / 1 var(--font-title); text-decoration: none; padding: 0.4rem 0; }
+.nav a:hover, .nav .nav__rsvp { color: var(--gilt); }
+.nav__bar { display: none; }
+@media (min-width: 56rem) { .nav ul { justify-content: center; } }
+@media (max-width: 55.99rem) {
+  body { display: flex; flex-direction: column; }
+  body > * { min-width: 0; }
+  .nav { order: -1; border-top: 0; }
+  .js .nav__bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); padding: 0 var(--space-m); }
+  .nav__toggle { display: flex; align-items: center; gap: 0.7rem; min-height: 2.9rem; margin-right: -0.5rem; padding: 0 0.5rem; background: none; border: 0; cursor: pointer; font: 400 1.6rem / 1 var(--font-title); }
+  .nav__lines, .nav__lines::before, .nav__lines::after { display: block; width: 1.75rem; height: 3px; background: currentColor; transition: transform 0.2s ease; }
+  .nav__lines { position: relative; }
+  .nav__lines::before, .nav__lines::after { content: ""; position: absolute; left: 0; }
+  .nav__lines::before { top: -8px; } .nav__lines::after { top: 8px; }
+  .is-open .nav__lines { background: transparent; }
+  .is-open .nav__lines::before { top: 0; background: var(--bone); transform: rotate(45deg); }
+  .is-open .nav__lines::after { top: 0; background: var(--bone); transform: rotate(-45deg); }
+  .js .nav ul { position: fixed; inset: 0; z-index: 1; max-width: none; height: auto; flex-direction: column; justify-content: safe center; gap: min(0.8rem, 1.5vh); padding: var(--nav-h) var(--space-m) var(--space-m); overflow: hidden auto; text-align: center; visibility: hidden; opacity: 0; transition: opacity 0.25s ease, visibility 0.25s; background: linear-gradient(rgba(60,4,14,0.55), rgba(25,5,9,0.72)), var(--night) url(../img/luray/curtains.webp) 62% 50% / cover no-repeat; }
+  .js .nav.is-open ul { visibility: visible; opacity: 1; }
+  .js .nav li a { display: block; padding: 0.2rem 0.6rem; font-size: min(3.3rem, 8vh); text-shadow: 0 2px 0 var(--night), 0 0 18px var(--night); }
+}
+
+/* ---------- Countdown ---------- */
+.countdown { padding: var(--space-l) var(--space-m); text-align: center; background: var(--night); }
+.clock { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 44rem; margin: 0 auto var(--space-s); }
+.clock p { margin: 0; }
+.clock span { display: block; font: 400 clamp(2.9rem, 1.6rem + 5.4vw, 5.4rem) / 1 var(--font-title); color: var(--gilt); font-variant-numeric: tabular-nums; }
+.clock small { font-size: 1.1rem; }
+.countdown__label { font-style: italic; font-size: var(--step-1); margin: 0; text-wrap: balance; }
+
+/* ---------- Us: the mirror and the portrait gallery ---------- */
+.us { padding: var(--space-xl) 0; background: linear-gradient(rgba(25,5,9,0.25), rgba(25,5,9,0.25)), var(--velvet) url(../img/dracula/damask.svg?v=1) center top / 126px 196px; }
+.us__top { display: grid; gap: var(--space-l); align-items: center; }
+@media (min-width: 54rem) { .us__top { grid-template-columns: 0.85fr 1.15fr; gap: 4.5rem; } }
+.us__mirror { text-align: center; }
+.mirror { position: relative; display: block; width: min(100%, 23rem); margin: 0 auto; padding: 0; aspect-ratio: 420 / 560; background: none; border: 0; cursor: pointer; }
+.mirror__glass { position: absolute; left: 10.5%; top: 7.5%; width: 79%; height: 81%; border-radius: 50%; overflow: hidden; background: var(--night); }
+.mirror__glass img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mirror__us { object-position: 50% 30%; transition: opacity 1.4s ease, filter 1.4s ease; }
+.is-empty .mirror__us { opacity: 0; filter: blur(10px); }
+.mirror__glass::after { content: ""; position: absolute; inset: 0; background: linear-gradient(118deg, rgba(255,240,214,0.2) 12%, rgba(255,240,214,0) 34% 62%, rgba(255,240,214,0.1) 74%, rgba(255,240,214,0) 82%); }
+.mirror__frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 16px 18px rgba(20,2,6,0.6)); }
+.mirror__note { font-style: italic; margin: var(--space-xs) 0 0; min-height: 1.5em; }
+.us__story { background: var(--wine); padding: clamp(1.6rem, 1rem + 3vw, 3.2rem); border: 2px solid var(--gilt); outline: 2px solid var(--gilt); outline-offset: -12px; }
+.us__story h2 { font-size: clamp(2.8rem, 2rem + 3vw, 4.6rem); }
+.us__quote { font-style: italic; font-size: var(--step-2); line-height: 1.2; color: var(--gilt); text-wrap: balance; }
+.us__story > :last-child { margin: 0; }
+.gallery { display: grid; gap: var(--space-l); margin-top: var(--space-xl); align-items: start; }
+@media (min-width: 44rem) { .gallery { grid-template-columns: repeat(3, 1fr); gap: 2.4rem; } }
+.painting { margin: 0; text-align: center; }
+.painting img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 14px solid #b9843a; border-color: #dcb364 #a26f28 #8a5a1c #c99845; outline: 3px solid #3d220a; box-shadow: 0 0 0 7px #dcb364, 0 0 0 10px #3d220a, 0 24px 30px -8px rgba(20,2,6,0.75); }
+.painting figcaption { margin-top: 1.6rem; font: 400 1.7rem / 1.1 var(--font-title); }
+
+/* ---------- Schedule: letters on the desk ---------- */
+.schedule { padding: var(--space-xl) 0; background: var(--wine); }
+.sign { position: relative; margin-top: var(--space-l); padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); color: var(--ink); background: radial-gradient(ellipse at 50% 45%, rgba(223,198,148,0) 55%, rgba(122,72,26,0.42)), var(--letter); box-shadow: 0 20px 30px -14px #0c0204; }
+.sign:nth-of-type(odd) { transform: rotate(-0.5deg); } .sign:nth-of-type(even) { transform: rotate(0.4deg); }
+.day { color: var(--blood); font-size: clamp(2.1rem, 1.6rem + 2vw, 3.2rem); margin-bottom: var(--space-s); }
+.tickets { list-style: none; margin: 0; padding: 0; }
+.ticket { display: grid; gap: 0.2rem; padding: 1.2rem 0; }
+.ticket + .ticket { border-top: 2px solid rgba(151,16,31,0.35); }
+.ticket:last-child { padding-bottom: 0; }
+@media (min-width: 44rem) { .ticket { grid-template-columns: 13rem 1fr; gap: var(--space-m); } }
+.ticket__time { margin: 0; font-size: var(--step-1); font-style: italic; line-height: 1.35; color: var(--blood); }
+.ticket h4 { font-size: 2.1rem; margin-bottom: 0.3rem; }
+.ticket h4 span { font-size: 0.7em; }
+.ticket__body p { margin: 0; max-width: 40rem; }
+.ticket__body .ticket__note { font-style: italic; margin-bottom: 0.3rem; }
+.dress { margin: var(--space-l) 0 0; font-size: var(--step-1); }
+.dress strong { color: var(--gilt); }
+
+/* ---------- Locations ---------- */
+.locations { padding: var(--space-xl) 0; background: var(--night); }
+.locations__grid { display: grid; gap: var(--space-l); }
+@media (min-width: 54rem) { .locations__grid { grid-template-columns: 1fr 1.1fr; gap: 4rem; } .locations__grid { grid-template-rows: auto 1fr; } .venue-note { grid-area: 1 / 2 / 3 / 3; } .locations .map { grid-column: 1; } }
+.venues { list-style: none; margin: 0; padding: 0; display: grid; align-content: space-between; gap: var(--space-l); }
+.venue h3 { color: var(--gilt); margin-bottom: 0.3rem; }
+.venue p { margin-bottom: 0.4rem; }
+.venue__name { font-size: var(--step-1); }
+.link { color: var(--gilt); }
+.lancet { margin: 0 0 var(--space-m); text-align: center; }
+.lancet img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 60%; -webkit-mask: url(../img/dracula/window.svg?v=1) center / 100% 100% no-repeat; mask: url(../img/dracula/window.svg?v=1) center / 100% 100% no-repeat; }
+.lancet figcaption { margin-top: var(--space-s); font-style: italic; color: var(--gilt); }
+.venue-note h3 { margin-bottom: var(--space-xs); }
+.venue-note p:last-child { margin: 0; }
+.map { min-height: 26rem; border: 3px solid var(--gilt); background: var(--letter); z-index: 0; }
+.map .leaflet-tile { filter: sepia(0.75) saturate(0.9) hue-rotate(-14deg) brightness(0.9); }
+.leaflet-container { font: 400 1rem / 1.4 var(--font-body); }
+.pin span { display: block; width: 22px; height: 22px; border: 2px solid #fff3d8; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+.pin--venue span { background: #c2142a; }
+
+/* ---------- Places to stay: the guest book ---------- */
+.stay { padding: var(--space-xl) 0; color: var(--ink); background: var(--letter); }
+.stay h2, .stay__group { color: var(--blood); }
+.stay .link { color: var(--blood); }
+.stay .map { border-color: var(--ink); margin: var(--space-l) 0 var(--space-s); }
+.map-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.key-item { display: inline-flex; align-items: center; gap: 0.5rem; }
+.key { width: 0.9rem; height: 0.9rem; border-radius: 50%; }
+.key--stay { background: var(--ink); } .key--venue { background: #c2142a; }
+.key-note { flex-basis: 100%; }
+.stay__group { margin: var(--space-l) 0 0; padding-bottom: 0.6rem; border-bottom: 4px double var(--blood); }
+.hotels, .rentals-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.hotel, .rental { padding: 1.5rem 0; border-bottom: 1px solid rgba(43,13,12,0.45); display: flex; flex-direction: column; align-items: flex-start; }
+@media (min-width: 50rem) { .hotels, .rentals-list { grid-template-columns: 1fr 1fr; column-gap: 4rem; } }
+.hotel h4, .rental h4 { margin-bottom: 0.3rem; }
+.hotel__meta, .rental__site { font-style: italic; color: var(--blood); margin: 0; }
+.rental__site { order: 1; } .rental h4 { order: 0; } .rental p { order: 2; } .rental .link { order: 3; }
+.hotel p, .rental p { margin-bottom: 0.7rem; }
+.hotel .btn, .rental .link { margin-top: auto; }
+.hotel .btn { background: var(--blood); border-color: var(--blood); color: #fbeccb; min-height: 2.9rem; font-size: 1.35rem; }
+.hotel .btn:hover { background: var(--ink); border-color: var(--ink); }
+.rentals { margin-top: var(--space-l); }
+.stay .btn--ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--bone); }
+
+/* ---------- Travel: red sky over the Blue Ridge ---------- */
+.travel { position: relative; isolation: isolate; padding: var(--space-xl) 0 calc(var(--space-xl) * 1.3); background: var(--velvet); }
+.travel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(44,7,16,0.2), rgba(25,5,9,0.4)), linear-gradient(#b5142a, #b5142a), url(../img/luray/skyline.webp) center / cover; background-blend-mode: normal, multiply, normal; }
+.travel__list { margin: var(--space-l) 0 0; display: grid; gap: var(--space-l); }
+@media (min-width: 44rem) { .travel__list { grid-template-columns: 1fr 1fr; gap: var(--space-l) 4rem; } }
+.travel__list dt { font-size: var(--step-2); color: var(--gilt); margin-bottom: 0.4rem; }
+.travel__list dd { margin: 0; }
+
+/* ---------- Registry ---------- */
+.registry { padding: var(--space-xl) 0; text-align: center; background: var(--night); }
+.registry__roses { width: min(80%, 22rem); margin: 0 auto var(--space-s); }
+.registry .lede { margin-inline: auto; font-size: var(--step-1); }
+.registry .tbd { max-width: 34rem; margin: 0 auto; }
+
+/* ---------- RSVP: the sealed letter ---------- */
+.rsvp { padding: calc(var(--space-xl) + 2rem) 0 var(--space-xl); background: var(--velvet) url(../img/dracula/damask.svg?v=1) center top / 126px 196px; }
+.rsvp .inner { position: relative; padding: 6rem clamp(1.4rem, 0.6rem + 4vw, 4rem) clamp(2rem, 1.4rem + 3vw, 4rem); color: var(--ink); background: radial-gradient(ellipse at 50% 45%, rgba(223,198,148,0) 60%, rgba(122,72,26,0.42)), var(--letter); box-shadow: 0 24px 40px -14px #0c0204; }
+.rsvp h2 { color: var(--blood); text-align: center; }
+.rsvp .inner > p { text-align: center; }
+.seal { position: absolute; left: 50%; top: 0; width: 9rem; transform: translate(-50%, -42%) rotate(-7deg); filter: drop-shadow(0 6px 6px rgba(30,4,8,0.5)); }
+.rsvp-form { margin-top: var(--space-l); display: grid; gap: var(--space-m); }
+.field { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 0.35rem; }
+.field legend { padding: 0; margin-bottom: 0.35rem; }
+.field label, .field legend { font-size: 1.3rem; }
+.rsvp input[type="text"], .rsvp input[type="email"], .rsvp select, .rsvp textarea { width: 100%; min-height: 3.1rem; padding: 0.6rem 0.8rem; font: inherit; color: var(--ink); background: #f3e3bd; border: 2px solid #6d3a22; border-radius: 0; }
+.rsvp :focus-visible { outline-color: var(--blood); }
+.choice { display: flex; align-items: center; gap: 0.7rem; min-height: 2.4rem; }
+.choice input { width: 1.25rem; height: 1.25rem; accent-color: var(--blood); }
+.if-yes, .guests, .guest { display: grid; gap: var(--space-m); }
+.guest { padding: var(--space-s) 0 0; border-top: 2px solid rgba(151,16,31,0.35); }
+.guest__title { margin: 0; font: 400 1.75rem / 1 var(--font-title); color: var(--blood); }
+.rsvp-form .btn { justify-self: center; background: var(--blood); border-color: var(--blood); color: #fbeccb; font-size: 1.8rem; padding-inline: 2.4rem; }
+.rsvp-form .btn:hover { background: var(--ink); border-color: var(--ink); }
+.form-status { margin: 0; min-height: 1.5em; text-align: center; color: var(--blood); }
+
+/* ---------- Footer ---------- */
+.footer { padding: var(--space-xl) var(--space-m) var(--space-l); text-align: center; background: var(--night); }
+.footer__vow { font: 400 var(--step-3) / 1 var(--font-title); color: var(--gilt); text-wrap: balance; }
+.footer p { margin-bottom: 0.6rem; }
+.credit { max-width: 46rem; margin: var(--space-l) auto 0 !important; font-size: 1rem; color: #cbb38a; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,900&family=Cinzel:wght@700&family=Karla:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,900&family=Cinzel:wght@700&family=Manufacturing+Consent&family=Karla:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; min-height: 100svh; background: #f3efe9; color: #221b18; font: 400 1.05rem/1.6 "Karla", Arial, sans-serif; display: grid; place-items: center; padding: 2rem 1.25rem; }
@@ -15,8 +15,8 @@
     h1 { font: 700 clamp(1.8rem, 1.3rem + 2vw, 2.6rem)/1.15 "Karla", Arial, sans-serif; margin: 0 0 0.5rem; }
     .intro { max-width: 34rem; margin: 0 auto 2rem; }
     .choices { display: grid; gap: 1.25rem; }
-    @media (min-width: 44rem) { .choices { grid-template-columns: repeat(2, 1fr); } .choice:last-child { grid-column: 1 / -1; } }
-    @media (min-width: 64rem) { .choices { grid-template-columns: repeat(6, 1fr); } .choice { grid-column: span 2; } .choice:nth-child(n+4), .choice:last-child { grid-column: span 3; } .choice:nth-child(n+4) .preview { aspect-ratio: 2 / 1; } }
+    @media (min-width: 44rem) { .choices { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 64rem) { .choices { grid-template-columns: repeat(3, 1fr); } }
     main { max-width: 72rem; }
     .choice { display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: inherit; background: #fff; border-radius: 1rem; overflow: hidden; box-shadow: 0 10px 30px -18px rgba(0,0,0,0.45); transition: transform 0.2s ease; }
     .choice:hover, .choice:focus-visible { transform: translateY(-4px); }
@@ -36,6 +36,8 @@
     .preview--western { background: linear-gradient(transparent 68%, #fff3dc 68% 71%, #3b1420 71%), repeating-conic-gradient(from 0deg at 50% 36%, #c23a1c 0 7.5deg, #a82c14 7.5deg 15deg); position: relative; }
     .preview--western::after { content: ""; position: absolute; inset: 71% 0 6%; background: repeating-linear-gradient(90deg, #f98a32 0 5px, #3b1420 5px 9px); }
     .preview--western span { font: 400 clamp(1.7rem, 1.2rem + 2vw, 2.5rem)/1.05 "Danfo", "Arial Black", sans-serif; color: #fff3dc; text-shadow: 4px 4px 0 #3b1420; align-self: center; margin-bottom: 22%; }
+    .preview--dracula { background: url(assets/img/dracula/roses.svg?v=1) center 88% / 58% no-repeat, radial-gradient(ellipse at center, transparent 30%, rgba(25,5,9,0.7)), #5b0a17 url(assets/img/dracula/damask.svg?v=1) center / 90px 140px; }
+    .preview--dracula span { font: 400 clamp(2.4rem, 1.8rem + 2vw, 3.2rem)/0.95 "Manufacturing Consent", Georgia, serif; color: #f0e0c0; text-shadow: 0 2px 0 #190509, 0 0 18px #190509; align-self: start; margin-top: 6%; }
     .label { padding: 1.1rem 1.25rem 1.4rem; text-align: left; }
     .label strong { display: block; font-size: 1.25rem; }
     .label em { font-style: normal; display: inline-block; margin-top: 0.6rem; font-weight: 700; color: #245b66; }
@@ -45,7 +47,7 @@
 <body>
   <main>
     <h1>Dylan &amp; Jessica's wedding website</h1>
-    <p class="intro">Here are five designs. Tap each one to look around, then tell Jess which one feels most like you, or what you'd mix and match.</p>
+    <p class="intro">Here are six designs. Tap each one to look around, then tell Jess which one feels most like you, or what you'd mix and match.</p>
     <div class="choices">
       <a class="choice" href="classic/">
         <div class="preview preview--classic" aria-hidden="true"><span>Dylan &amp; Jessica</span></div>
@@ -66,6 +68,10 @@
       <a class="choice" href="western/">
         <div class="preview preview--western" aria-hidden="true"><span>Dylan &amp;<br>Jessica</span></div>
         <div class="label"><strong>Design 5: Yeehaw</strong>Funky rodeo-poster western: a longhorn in roses, a lasso, flame boots that kick, cowhide, fringe that swings when you brush it, and a mirrorball hat.<br><em>Open design 5</em></div>
+      </a>
+      <a class="choice" href="dracula/">
+        <div class="preview preview--dracula" aria-hidden="true"><span>Dylan &amp;<br>Jessica</span></div>
+        <div class="label"><strong>Design 6: Till Undeath Do Us Part</strong>Dark romance, straight from Dracula: castle doors that swing open, crimson velvet, roses, candlelight, a mirror with a secret, and a sealed letter for the RSVP.<br><em>Open design 6</em></div>
       </a>
     </div>
     <p class="tip">Orange dashed boxes mark spots that still need your info. They won't show on the finished site.</p>

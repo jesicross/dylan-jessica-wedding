@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dylan &amp; Jessica | June 9, 2027</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Everything you need for our wedding: schedule, locations, places to stay, travel, registry and RSVP.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&amp;family=Manufacturing+Consent&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&amp;text=0123456789&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="../assets/css/dracula.css?v=1">
+</head>
+<body class="theme-dracula">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="hero__pre">Enter freely and of your own will.</p>
+        <h1 class="hero__names" aria-label="Dylan &amp; Jessica"><span>Dylan</span> <span><small>&amp;</small> Jessica</span></h1>
+        <p class="hero__what">are getting married in a cave.</p>
+        <p class="hero__when">Wednesday, June 9, 2027<br>Luray Caverns, Virginia</p>
+        <p class="hero__line">We're so excited to celebrate our big day with you. Let's get weird.</p>
+        <div class="btn-row">
+          <a class="btn" href="#rsvp">RSVP</a>
+          <a class="btn btn--ghost" href="#stay">Book your stay</a>
+          <button class="btn btn--ghost" type="button" id="song-toggle" aria-pressed="false" hidden><span class="song-label">Play our song</span></button>
+        </div>
+        <audio id="song" src="../assets/music/our-song.mp3" preload="none" loop></audio>
+      </div>
+      <button class="portal" type="button" id="doors" aria-expanded="false" aria-label="Castle doors. Behind them, Dylan and Jessica dressed in black for a night out.">
+        <span class="portal__in" aria-hidden="true"><img src="../assets/img/photos/city-night.webp" alt="" width="1280" height="1600"></span>
+        <img class="portal__frame" src="../assets/img/dracula/frame.svg?v=1" alt="" width="600" height="910">
+        <img class="leaf leaf--l" src="../assets/img/dracula/door-left.svg?v=1" alt="" width="210" height="748">
+        <img class="leaf leaf--r" src="../assets/img/dracula/door-right.svg?v=1" alt="" width="210" height="748">
+        <img class="portal__roses" src="../assets/img/dracula/garland.svg?v=1" alt="" width="680" height="950">
+        <span class="flames" aria-hidden="true"><i class="flame" style="left:13.53%;top:77.89%;animation-delay:-0.00s"></i><i class="flame" style="left:19.41%;top:84.21%;animation-delay:-0.37s"></i><i class="flame" style="left:8.82%;top:85.47%;animation-delay:-0.74s"></i><i class="flame" style="left:87.06%;top:81.05%;animation-delay:-1.11s"></i><i class="flame" style="left:92.06%;top:86.53%;animation-delay:-1.48s"></i></span>
+      </button>
+      <p class="sr" id="doors-status" role="status"></p>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Sections">
+    <div class="nav__bar">
+      <a class="nav__date" href="#top">June 9, 2027</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__word">Menu</span><span class="nav__lines" aria-hidden="true"></span></button>
+    </div>
+    <ul id="menu">
+      <li><a href="#us">Us</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#stay">Stay</a></li>
+      <li><a href="#travel">Travel</a></li>
+      <li><a href="#registry">Registry</a></li>
+      <li><a href="#rsvp" class="nav__rsvp">RSVP</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+    <section class="countdown" data-date="2027-06-09T17:15:00-04:00" aria-label="Countdown to the ceremony">
+      <div class="clock">
+        <p><span data-unit="days">000</span><small>days</small></p>
+        <p><span data-unit="hours">00</span><small>hours</small></p>
+        <p><span data-unit="minutes">00</span><small>minutes</small></p>
+        <p><span data-unit="seconds">00</span><small>seconds</small></p>
+      </div>
+      <p class="countdown__label">until we belong to the night, and each other</p>
+    </section>
+
+    <section class="us" id="us" aria-labelledby="us-title">
+      <div class="wrap">
+        <div class="us__top">
+          <div class="us__mirror">
+            <button class="mirror" type="button" id="mirror" aria-pressed="false" aria-describedby="mirror-note" aria-label="A gilded mirror. Dylan and Jessica are in it, for now.">
+              <span class="mirror__glass" aria-hidden="true"><img class="mirror__empty" src="../assets/img/luray/stalactites.webp" alt="" loading="lazy" width="2000" height="1500"><img class="mirror__us" src="../assets/img/photos/bar-lights.webp" alt="" loading="lazy" width="1280" height="1600"></span>
+              <img class="mirror__frame" src="../assets/img/dracula/mirror.svg?v=1" alt="" width="420" height="560">
+            </button>
+            <p class="mirror__note" id="mirror-note" role="status">Tap the mirror. Look closely.</p>
+          </div>
+          <div class="us__story">
+            <h2 id="us-title">A love that never dies</h2>
+            <p class="us__quote">I have crossed oceans of time to find you.</p>
+            <p class="tbd">Our story is still being written by candlelight. Check back soon for how we met, the proposal, and why on earth we picked a cave.</p>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure class="painting"><img src="../assets/img/photos/proposal-kiss.webp" alt="Jessica kissing Dylan right after he proposed" loading="lazy" width="1179" height="1571"><figcaption>She said yes</figcaption></figure>
+          <figure class="painting"><img src="../assets/img/photos/power-pose.webp" alt="Jessica and Dylan striking a pose" loading="lazy" width="1280" height="1600"><figcaption>Lord and lady of the manor</figcaption></figure>
+          <figure class="painting"><img src="../assets/img/photos/western-hats.webp" alt="Jessica in a cowboy hat with Dylan" loading="lazy" width="960" height="958"><figcaption>Creatures of the night</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+      <div class="wrap"><div class="inner">
+        <h2 id="schedule-title">Schedule</h2>
+        <p class="quote">Listen to them, the children of the night. What music they make!</p>
+        <p class="lede">All times are local. Shuttle details are under Travel.</p>
+
+        <div class="sign"><h3 class="day">Tuesday, June 8, 2027</h3>
+        <ol class="tickets">
+          <li class="ticket">
+            <p class="ticket__time">4:00&nbsp;pm</p>
+            <div class="ticket__body">
+              <h4>Arrival</h4>
+              <p class="ticket__note">McGaheysville, VA 22840</p>
+              <p>For our friends and family staying with us at the Airbnb. We will have a relaxing night in after a long day of travel. With stories around the fire and arelaxing soak in the hot tub.</p>
+            </div>
+          </li>
+        </ol></div>
+
+        <div class="sign"><h3 class="day">Wednesday, June 9, 2027</h3>
+        <ol class="tickets">
+          <li class="ticket">
+            <p class="ticket__time">12:00&nbsp;pm to&nbsp;5:00&nbsp;pm</p>
+            <div class="ticket__body">
+              <h4>Pre Ceremony</h4>
+              <p>A leisurely morning followed by getting ready to head to the venue</p>
+            </div>
+          </li>
+          <li class="ticket">
+            <p class="ticket__time">5:00&nbsp;pm to&nbsp;5:45&nbsp;pm</p>
+            <div class="ticket__body">
+              <h4>Shuttle Bus <span aria-hidden="true">🚌</span></h4>
+              <p class="ticket__note">Luray Caverns</p>
+              <p>We have taking care of transportation to and from the venue.</p>
+            </div>
+          </li>
+          <li class="ticket">
+            <p class="ticket__time">5:15&nbsp;pm to&nbsp;7:30&nbsp;pm</p>
+            <div class="ticket__body">
+              <h4>Ceremony</h4>
+              <p class="ticket__note">Luray Caverns | Cocktail Attire</p>
+              <p>While you wait to enter the cavern, enjoy a drink. You'll be escorted in when when its time to be seated.</p>
+            </div>
+          </li>
+          <li class="ticket">
+            <p class="ticket__time">7:45&nbsp;pm to&nbsp;9:45&nbsp;pm</p>
+            <div class="ticket__body">
+              <h4>Dinner and Drinks</h4>
+              <p class="ticket__note">PORCH+VINE, 211 W Main St, Luray, VA 22835</p>
+              <p>After the ceremony and photography is done. Please head to Porch+Vine where well have our first dance and celebrate our day</p>
+            </div>
+          </li>
+        </ol></div>
+
+        <div class="sign"><h3 class="day">Thursday, June 10, 2027</h3>
+        <ol class="tickets">
+          <li class="ticket">
+            <p class="ticket__time">1:00&nbsp;pm to&nbsp;10:00&nbsp;pm</p>
+            <div class="ticket__body">
+              <h4>Reception</h4>
+              <p class="ticket__note">McGaheysville, VA 22840&nbsp;| Western Chic</p>
+              <p>Now for the real party! Join us at the Airbnb for a good old house party. Food, beverages, and good times will be in abundance.</p>
+            </div>
+          </li>
+        </ol></div>
+
+        <p class="dress"><strong>Dress code:</strong> Cocktail Attire for the ceremony, Western Chic for the reception.</p></div>
+      </div>
+    </section>
+    <section class="locations" id="locations" aria-labelledby="locations-title">
+      <div class="wrap"><div class="inner">
+        <h2 id="locations-title">Locations</h2>
+        <div class="locations__grid">
+          <ul class="venues">
+            <li class="venue" data-lat="38.66386" data-lng="-78.48397" data-name="Luray Caverns">
+              <h3>Ceremony</h3>
+              <p class="venue__name">Luray Caverns</p>
+              <p>101 Cave Hill Road<br>Luray, VA 22835</p>
+              <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Luray+Caverns%2C+Luray%2C+VA+22835" target="_blank" rel="noopener">Get directions</a>
+            </li>
+            <li class="venue" data-lat="38.66540" data-lng="-78.46390" data-name="PORCH+VINE">
+              <h3>Dinner and Drinks</h3>
+              <p class="venue__name">PORCH+VINE</p>
+              <p>211 W Main St<br>Luray, VA 22835</p>
+              <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Porch+and+Vine%2C+211+W+Main+St%2C+Luray%2C+VA+22835" target="_blank" rel="noopener">Get directions</a>
+            </li>
+            <li class="venue" data-lat="38.37312" data-lng="-78.72816" data-name="The Airbnb">
+              <h3>Arrival and Reception</h3>
+              <p class="venue__name">The Airbnb</p>
+              <p>McGaheysville, VA 22840</p>
+              <p class="tbd">The castle's exact whereabouts stay secret a little longer. Address coming soon.</p>
+              <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=McGaheysville%2C+VA+22840" target="_blank" rel="noopener">See the town</a>
+            </li>
+          </ul>
+          <aside class="venue-note">
+            <figure class="lancet"><img src="../assets/img/luray/organ-room.webp" alt="The organ room in Luray Caverns, with the Great Stalacpipe Organ console under the stalactites" width="2000" height="1499" loading="lazy"><figcaption>The organ room<br>The ceremony is in here</figcaption></figure>
+            <h3>About the venue</h3>
+            <p>We're getting married in the organ room. Luray Caverns is home to the Great Stalacpipe Organ, which plays music by tapping stalactites across three acres of cave. Luray calls it the world's largest musical instrument.</p>
+            <p>Dream Lake is only about 20 inches deep, but it mirrors the ceiling so well it looks bottomless. Weddings happen after the tours close, so the cave is all ours.</p>
+          </aside>
+          <div class="map" id="map" data-pins=".venue[data-lat]" role="region" aria-label="Map of wedding locations"></div>
+        </div></div>
+      </div>
+    </section>
+    <section class="stay" id="stay" aria-labelledby="stay-title">
+      <div class="wrap"><div class="inner">
+        <h2 id="stay-title">Places to stay</h2>
+        <p class="lede">Luray books up fast in June, so grab a place early. Staying in downtown Luray puts you a short walk from dinner at Porch+Vine. McGaheysville is about 45 minutes away and closest to Thursday's house party. Prices are rough totals for two people, June 8 to 11, fees included, checked in December 2026.</p>
+
+        <div class="map map--stay" id="stay-map" data-pins="#stay [data-lat], .venue[data-lat]" role="region" aria-label="Map of places to stay and wedding locations"></div>
+        <p class="map-key"><span class="key-item"><span class="key key--stay"></span>Places to stay</span><span class="key-item"><span class="key key--venue"></span>Wedding locations</span><span class="key-note">Airbnb pins are approximate. VRBO shares exact locations after you book.</span></p>
+
+        <h3 class="stay__group">Hotels and inns in Luray</h3>
+        <ul class="hotels">
+          <li class="hotel" data-lat="38.66428" data-lng="-78.46683" data-name="The Mimslyn Inn">
+            <h4>The Mimslyn Inn</h4>
+            <p class="hotel__meta">Downtown Luray</p>
+            <p>A grand old inn on Main Street with a porch, a spa and a bar. A short walk to Porch+Vine.</p>
+            <a class="btn" href="https://www.mimslyninn.com/" target="_blank" rel="noopener">See the Mimslyn</a>
+          </li>
+          <li class="hotel" data-lat="38.66541" data-lng="-78.46473" data-name="Hotel Laurance">
+            <h4>Hotel Laurance</h4>
+            <p class="hotel__meta">Downtown Luray</p>
+            <p>A small boutique hotel right downtown, steps from shops and about a block from Porch+Vine.</p>
+            <a class="btn" href="https://www.google.com/search?q=Hotel+Laurance+Luray+VA" target="_blank" rel="noopener">See Hotel Laurance</a>
+          </li>
+          <li class="hotel" data-lat="38.66300" data-lng="-78.47740" data-name="Luray Caverns Motels">
+            <h4>Luray Caverns Motels</h4>
+            <p class="hotel__meta">Across from the caverns</p>
+            <p>Simple, classic motel rooms with a seasonal pool, a few minutes' walk from the ceremony.</p>
+            <a class="btn" href="https://luraycaverns.com/" target="_blank" rel="noopener">See the motels</a>
+          </li>
+          <li class="hotel" data-lat="38.66601" data-lng="-78.46676" data-name="Quality Inn Luray">
+            <h4>Quality Inn Luray</h4>
+            <p class="hotel__meta">Main Street, Luray</p>
+            <p>An easy, budget-friendly pick on Main Street (it used to be the Best Western Intown), about 5 minutes from the caverns.</p>
+            <a class="btn" href="https://www.google.com/search?q=Quality+Inn+Luray+410+W+Main+St" target="_blank" rel="noopener">See the Quality Inn</a>
+          </li>
+        </ul>
+
+        <h3 class="stay__group">Cabins and rentals near Luray</h3>
+        <ul class="rentals-list rentals-list--six">
+          <li class="rental" data-lat="38.64698" data-lng="-78.54809" data-name="Cottage with a hot tub"><span class="rental__site">Airbnb</span><h4>Cottage with a hot tub and mountain views</h4><p>Hot tub with Massanutten Mountain views. Rated 4.97 from 410 reviews. About $578.</p><a class="link" href="https://www.airbnb.com/rooms/42663343" target="_blank" rel="noopener">View on Airbnb</a></li>
+          <li class="rental" data-lat="38.72202" data-lng="-78.45839" data-name="Riverside cottage"><span class="rental__site">Airbnb</span><h4>Riverside cottage</h4><p>2 bedrooms, 3 beds, a deck and river access. Rated 4.94 from 175 reviews. About $509.</p><a class="link" href="https://www.airbnb.com/rooms/52365745" target="_blank" rel="noopener">View on Airbnb</a></li>
+          <li class="rental" data-lat="38.6649" data-lng="-78.4538" data-name="Modern farmhouse"><span class="rental__site">Airbnb</span><h4>Modern farmhouse downtown</h4><p>2 bedrooms, 2.5 baths and a hot tub, walkable to Porch+Vine. Rated 5.0 from 78 reviews. About $773.</p><a class="link" href="https://www.airbnb.com/rooms/1505247299126007471" target="_blank" rel="noopener">View on Airbnb</a></li>
+          <li class="rental" data-lat="38.6655" data-lng="-78.4651" data-name="Historic cottage"><span class="rental__site">Airbnb</span><h4>Historic cottage with a porch</h4><p>2 bedrooms, 3 beds and a rocking-chair porch. Rated 4.93 from 85 reviews. About $450.</p><a class="link" href="https://www.airbnb.com/rooms/1451255350007922967" target="_blank" rel="noopener">View on Airbnb</a></li>
+          <li class="rental"><span class="rental__site">VRBO</span><h4>Private retreat with valley views</h4><p>2-bedroom cabin with views of Page Valley and the Blue Ridge. Rated 10 from 497 reviews. About $586.</p><a class="link" href="https://www.vrbo.com/4499916ha" target="_blank" rel="noopener">View on VRBO</a></li>
+          <li class="rental"><span class="rental__site">VRBO</span><h4>Riverfront cabin with a hot tub</h4><p>2 bedrooms, 3 beds, dog-friendly, right on the river. Rated 9.8 from 297 reviews. About $715.</p><a class="link" href="https://www.vrbo.com/757894" target="_blank" rel="noopener">View on VRBO</a></li>
+        </ul>
+
+        <h3 class="stay__group">Near the house party</h3>
+        <ul class="rentals-list rentals-list--four">
+          <li class="rental" data-lat="38.40823" data-lng="-78.74972" data-name="Massanutten Resort"><span class="rental__site">Resort</span><h4>Massanutten Resort</h4><p>Hotel rooms and condos at a mountain resort with pools and a water park, minutes from the party.</p><a class="link" href="https://www.massresort.com/" target="_blank" rel="noopener">See Massanutten</a></li>
+          <li class="rental" data-lat="38.398" data-lng="-78.71623" data-name="Updated cabin"><span class="rental__site">Airbnb</span><h4>Updated cabin with a fire pit</h4><p>3 bedrooms, 2 baths in McGaheysville. Rated 4.97 from 296 reviews. About $775.</p><a class="link" href="https://www.airbnb.com/rooms/766696073739486418" target="_blank" rel="noopener">View on Airbnb</a></li>
+          <li class="rental" data-lat="38.36748" data-lng="-78.74562" data-name="Home near Massanutten"><span class="rental__site">Airbnb</span><h4>Home near Massanutten</h4><p>3 bedrooms, 2.5 baths, a fireplace and a fire pit. Rated 4.97 from 149 reviews. About $709.</p><a class="link" href="https://www.airbnb.com/rooms/1071311925789251476" target="_blank" rel="noopener">View on Airbnb</a></li>
+          <li class="rental" data-lat="38.4123" data-lng="-78.7289" data-name="Wooded cabin"><span class="rental__site">Airbnb</span><h4>Wooded cabin</h4><p>2 bedrooms, 2 baths and a fire pit in the trees. Rated 4.9 from 159 reviews. About $624.</p><a class="link" href="https://www.airbnb.com/rooms/976287057558981830" target="_blank" rel="noopener">View on Airbnb</a></li>
+        </ul>
+
+        <div class="rentals">
+          <p>Want more options? These searches are already set to the wedding dates.</p>
+          <div class="btn-row">
+            <a class="btn btn--ghost" href="https://www.airbnb.com/s/Luray--VA/homes?checkin=2027-06-08&amp;checkout=2027-06-11&amp;adults=2" target="_blank" rel="noopener">Search Airbnb in Luray</a>
+            <a class="btn btn--ghost" href="https://www.vrbo.com/search?destination=Luray%2C%20Virginia&amp;startDate=2027-06-08&amp;endDate=2027-06-11&amp;adults=2" target="_blank" rel="noopener">Search VRBO in Luray</a>
+            <a class="btn btn--ghost" href="https://www.airbnb.com/s/McGaheysville--VA/homes?checkin=2027-06-08&amp;checkout=2027-06-11&amp;adults=2" target="_blank" rel="noopener">Search near the house party</a>
+          </div>
+        </div></div>
+      </div>
+    </section>
+    <section class="travel" id="travel" aria-labelledby="travel-title">
+      <div class="wrap"><div class="inner">
+        <h2 id="travel-title">Travel</h2>
+        <p class="quote">For the dead travel fast. Everyone else should leave extra time.</p>
+        <dl class="travel__list">
+          <div>
+            <dt>Flying in</dt>
+            <dd>Washington Dulles (IAD) is about 1.5 hours from Luray and has the most flights. Charlottesville (CHO) is about 1.5 hours away, and Shenandoah Valley Regional (SHD) is about an hour away with a few daily flights.</dd>
+          </div>
+          <div>
+            <dt>Driving</dt>
+            <dd>You'll want a car. Luray Caverns and Porch+Vine are about 5 minutes apart. The house party in McGaheysville is about 45 minutes from Luray.</dd>
+          </div>
+          <div>
+            <dt>Shuttle</dt>
+            <dd>We're taking care of the ride to and from Luray Caverns on Wednesday, June 9. <span class="tbd">The coachman is still harnessing the horses. Pickup spot and times coming soon.</span></dd>
+          </div>
+          <div>
+            <dt>Rideshare</dt>
+            <dd>Uber and Lyft are hard to find in Luray, especially at night. Plan a designated driver or a ride home ahead of time.</dd>
+          </div>
+        </dl></div>
+      </div>
+    </section>
+    <section class="registry" id="registry" aria-labelledby="registry-title">
+      <div class="wrap">
+        <img class="registry__roses" src="../assets/img/dracula/roses.svg?v=1" alt="" width="350" height="180" loading="lazy">
+        <h2 id="registry-title">Registry</h2>
+        <p class="lede">Having you there is the gift.</p>
+        <p class="tbd">If you'd like to give something more, we're still dusting off the crypt to see what we need. Registry links coming soon.</p>
+      </div>
+    </section>
+    <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="wrap wrap--narrow"><div class="inner">
+        <img class="seal" src="../assets/img/dracula/seal.svg?v=1" alt="" width="200" height="200">
+        <h2 id="rsvp-title">RSVP</h2>
+        <p class="lede">Please reply by February 15, 2027. One reply per invitation.</p>
+        <p class="tbd">The menu is still a secret. For now, just tell us about any allergies, garlic included.</p>
+        <form class="rsvp-form" id="rsvp-form" data-endpoint="" novalidate>
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <fieldset class="field">
+            <legend>Will you be there?</legend>
+            <label class="choice"><input type="radio" name="attending" value="Yes" required> Joyfully accepts</label>
+            <label class="choice"><input type="radio" name="attending" value="No"> Regretfully declines</label>
+          </fieldset>
+          <div class="if-yes">
+            <div class="field">
+              <label for="f-guests">Number of guests, including you</label>
+              <select id="f-guests" name="guests">
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+              </select>
+            </div>
+            <div class="guests" id="guest-list"></div>
+            <div class="field">
+              <label for="f-song">A song that will get you dancing</label>
+              <input id="f-song" name="song" type="text">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-note">A note for us</label>
+            <textarea id="f-note" name="note" rows="3"></textarea>
+          </div>
+          <template id="guest-template">
+            <div class="guest">
+              <p class="guest__title"></p>
+              <div class="field guest__name">
+                <label>Full name</label>
+                <input type="text" data-field="guest" autocomplete="off">
+              </div>
+              <div class="field">
+                <label>Allergies or dietary needs</label>
+                <input type="text" data-field="dietary">
+              </div>
+            </div>
+          </template>
+          <button class="btn" type="submit">Send RSVP</button>
+          <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
+        </form></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__vow">Till undeath do us part</p>
+    <p>Dylan &amp; Jessica. June 9, 2027. Luray, Virginia.</p>
+    <p class="footer__q">Questions? <span class="tbd">Our raven is still in training. Contact info coming soon.</span></p>
+    <p><a href="#top">Back to the castle doors</a></p>
+    <p class="credit">Cavern photos by <a href="https://commons.wikimedia.org/wiki/User:Famartin" target="_blank" rel="noopener">Famartin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Skyline Drive photo by <a href="https://commons.wikimedia.org/wiki/File:Sunset_View_from_Skyline_Drive_in_Shenandoah_National_Park.jpg" target="_blank" rel="noopener">TripOfALifestyle.com</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, tinted red.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../assets/js/site-live.js?v=1"></script>
+  <script src="../assets/js/dracula.js?v=1"></script>
+</body>
+</html>
